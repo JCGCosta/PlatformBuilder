@@ -7,3 +7,10 @@
 src/generated/ui/node_modules/
 src/generated/ui/dist/
 src/generated/ui/ui.log
+
+# Installer build output
+/dist/
+__pycache__/
+*.pyc
+.idea/
+PlatformBuilder.wiki/

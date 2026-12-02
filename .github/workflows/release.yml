@@ -1,0 +1,57 @@
+name: Release installers
+
+# Push a tag such as v1.0.0 to build both installers and publish them in a GitHub Release.
+# "Run workflow" (manual) builds them and keeps them as downloadable build artifacts only.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Linux package
+        run: bash installer/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PlatformBuilder-linux
+          path: dist/PlatformBuilder-linux.tar.gz
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Inno Setup if the runner does not have it
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+      - name: Build the Windows installer
+        shell: pwsh
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME.TrimStart("v") } else { "0.0.0" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" installer\PlatformBuilder.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PlatformBuilder-windows
+          path: dist/PlatformBuilder-Setup.exe
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/PlatformBuilder-Setup.exe dist/PlatformBuilder-linux.tar.gz \
+            --repo "$GITHUB_REPOSITORY" --title "Platform Builder $GITHUB_REF_NAME" --generate-notes
