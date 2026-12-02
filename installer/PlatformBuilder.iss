@@ -20,8 +20,9 @@ WizardStyle=modern
 DisableWelcomePage=no
 WizardSizePercent=110,100
 UninstallDisplayName={#AppName}
-; Optional branding: drop 256x256 icon / bitmaps in installer\ and uncomment
-; SetupIconFile=icon.ico
+SetupIconFile=platform-builder-ico.ico
+UninstallDisplayIcon={app}\platform-builder-ico.ico
+; Optional branding: drop bitmaps in installer\ and uncomment
 ; WizardImageFile=wizard.bmp
 ; WizardSmallImageFile=wizard_small.bmp
 
@@ -31,10 +32,11 @@ Source: "..\OntologyToUI\*"; DestDir: "{app}\OntologyToUI"; Excludes: "node_modu
 Source: "..\requirements.txt"; DestDir: "{app}"
 Source: "PlatformBuilder.bat"; DestDir: "{app}"
 Source: "install.ps1"; DestDir: "{app}"
+Source: "platform-builder-ico.ico"; DestDir: "{app}"
 
 [Icons]
-Name: "{group}\{#AppName}"; Filename: "{app}\PlatformBuilder.bat"; WorkingDir: "{app}\src"; IconFilename: "{app}\.venv\Scripts\pythonw.exe"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\PlatformBuilder.bat"; WorkingDir: "{app}\src"; IconFilename: "{app}\.venv\Scripts\pythonw.exe"; Tasks: desktopicon
+Name: "{group}\{#AppName}"; Filename: "{app}\PlatformBuilder.bat"; WorkingDir: "{app}\src"; IconFilename: "{app}\platform-builder-ico.ico"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\PlatformBuilder.bat"; WorkingDir: "{app}\src"; IconFilename: "{app}\platform-builder-ico.ico"; Tasks: desktopicon
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"

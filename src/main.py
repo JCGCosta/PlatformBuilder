@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), 'src'
 
 from ui.main_window import MainWindow
 from PySide6.QtWidgets import QApplication
+from PySide6.QtGui import QIcon
 from qt_material import apply_stylesheet
 
 def main():
@@ -14,6 +15,7 @@ def main():
     # Apply a modern dark theme
     apply_stylesheet(app, theme='dark_teal.xml')
     
+    app.setWindowIcon(QIcon(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'icon.png')))
     window = MainWindow(app)
     window.show()
     sys.exit(app.exec())

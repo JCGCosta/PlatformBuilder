@@ -71,6 +71,7 @@ Name=Platform Builder
 Comment=Build web platforms from ontology-described Python code
 Exec=$BIN_DIR/platformbuilder
 Path=$APP_DIR/src
+Icon=$APP_DIR/src/assets/icon.png
 Terminal=false
 Categories=Development;
 DESK
