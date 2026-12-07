@@ -1,0 +1,5 @@
+__pycache__/
+.idea/
+streamlit_outputs/
+streamlit_test*.log
+data/csv_upload/

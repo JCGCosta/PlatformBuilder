@@ -1,0 +1,25 @@
+from setuptools import find_packages, setup
+setup(
+    name='SmartLEM',
+    packages=find_packages(),
+    version='0.1.0',
+    description='SmartLEM Framework Library Functions and Classes',
+    author='ASE',
+    license='PROPRIETARY',
+    install_requires=['setuptools',
+                      'pandas',
+                      'numpy',
+                      'plotly',
+                      'streamlit',
+                      'pvlib',
+                      'requests',
+                      'matplotlib',
+                      'scikit-learn',
+                      'mesa[all]',
+                      'timezonefinder',
+                      'sqlalchemy',
+                      'oracledb',
+                      'seaborn',
+                      'pyomo',
+                      'openpyxl']
+)

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "SmartLEM"
+version = "0.1.0"
+description = "The core classes of the SmartLEM Project"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "LicenseRef-Proprietary"
+authors = [
+    { name = "ASE" }
+]
+dependencies = [
+    "pandas",
+    "numpy",
+    "plotly",
+    "streamlit",
+    "pvlib",
+    "requests",
+    "matplotlib",
+    "scikit-learn",
+    "pymarket",
+    "mesa[all]",
+    "timezonefinder",
+    "sqlalchemy",
+    "oracledb",
+    "seaborn",
+    "pyomo",
+    "openpyxl"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

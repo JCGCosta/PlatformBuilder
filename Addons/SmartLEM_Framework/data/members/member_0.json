@@ -1,0 +1,22 @@
+{
+    "member_id": 0,
+    "member_type": "residential",
+    "building_size": 4,
+    "building_surface_area": 183,
+    "occupants": 1,
+    "appliances": 18,
+    "heating_type": "individual",
+    "heating_system": "wood/coal",
+    "occupancy_schedule": "daytime",
+    "load_capacity": 7,
+    "installed_power": 2.14708778106596,
+    "hvac_power": 3.45,
+    "cooling_system": "heat pump",
+    "water_heating_system": "wood/coal",
+    "ev_type": "fuel cell",
+    "daily_distance_km": 84,
+    "ev_charging": false,
+    "ev_charging_level": "none",
+    "ev_efficiency_kWh_per_km": 0.15763572818186797,
+    "ev_charging_efficiency": 0.8440913537544759
+}

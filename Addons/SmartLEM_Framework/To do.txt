@@ -1,0 +1,11 @@
+1. Validate integration: check csv outputs; check simulation integration 
+
+2. The app still uses streamlit_outputs/tuw_optimization/output/real_agents.csv
+streamlit_outputs/tuw_optimization/output/analysis/autarky_analysis.csv
+because veryimportantplots.py and compute_autarky_analysis(...) still read/write CSV-based intermediate data.
+So current status: streamlit_outputs/tuw_optimization is still used as a temporary working folder.
+Existing files inside streamlit_outputs can be deleted; the app will recreate what it needs.
+To remove the folder entirely, we should refactor the TUW important plot functions to accept DataFrames directly instead of reading real_agents.csv and autarky_analysis.csv.
+Recommended next cleanup: make prepare_tuw_plot_suite(...) keep real_agents in memory and update veryimportantplots.py/autarky plotting to consume DataFrames. Then streamlit_outputs can be removed from the app flow completely.
+
+3. TUW: usage of surplus/deficit not used in planned LEM positions

@@ -1,0 +1,16 @@
+pandas
+numpy
+plotly
+streamlit
+pvlib
+requests
+matplotlib
+scikit-learn
+pymarket
+mesa[all]
+timezonefinder
+sqlalchemy
+oracledb
+seaborn
+pyomo
+openpyxl

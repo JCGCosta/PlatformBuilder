@@ -1,0 +1,1 @@
+The model combines day-ahead optimization with local market clearing and real-time realization in a rolling horizon framework, enabling the analysis of interactions between individual households and the local energy market.

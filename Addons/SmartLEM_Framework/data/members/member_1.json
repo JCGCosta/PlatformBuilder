@@ -1,0 +1,16 @@
+{
+    "member_id": 1,
+    "member_type": "residential",
+    "building_size": 2,
+    "building_surface_area": 179,
+    "occupants": 1,
+    "appliances": 3,
+    "heating_type": "individual",
+    "heating_system": "wood/coal",
+    "occupancy_schedule": "daytime",
+    "load_capacity": 7,
+    "installed_power": 2.181208487997057,
+    "hvac_power": 3.08,
+    "cooling_system": "heat pump",
+    "water_heating_system": "wood/coal"
+}
