@@ -5,7 +5,7 @@ from core.schemas.ProjectSchema import ProjectSchema
 
 CONCEPTS_FOLDER = "concept_packages"  # inside the project folder
 
-SETTINGS_FOLDER = Path(str(Path.cwd()) + '/settings/')
+SETTINGS_FOLDER = Path(__file__).resolve().parents[1] / 'settings'  # src/settings, independent of the working directory
 
 class ProjectManager():
     def __init__(self):

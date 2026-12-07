@@ -1,0 +1,1 @@
+OntologyToAPI is available via pip install ontologytoapi, and it is automatically installed with the project.
