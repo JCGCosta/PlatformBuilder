@@ -1,4 +1,4 @@
-; Inno Setup script: compile with ISCC.exe installer\PlatformBuilder.iss  ->  dist\PlatformBuilder-Setup.exe
+; Inno Setup script: compile with ISCC.exe Installer\PlatformBuilder.iss  ->  dist\PlatformBuilder-Setup.exe
 #define AppName "Platform Builder"
 #ifndef AppVersion
   #define AppVersion "1.0.0"   ; overridden in CI with: ISCC /DAppVersion=1.2.3
@@ -28,7 +28,7 @@ UninstallDisplayIcon={app}\platform-builder-ico.ico
 
 [Files]
 Source: "..\src\*"; DestDir: "{app}\src"; Excludes: "__pycache__,generated,testing_projects\*\generated"; Flags: recursesubdirs createallsubdirs
-Source: "..\OntologyToUI\*"; DestDir: "{app}\OntologyToUI"; Excludes: "node_modules"; Flags: recursesubdirs createallsubdirs
+Source: "..\Engines\*"; DestDir: "{app}\Engines"; Excludes: "node_modules,__pycache__"; Flags: recursesubdirs createallsubdirs
 Source: "..\requirements.txt"; DestDir: "{app}"
 Source: "PlatformBuilder.bat"; DestDir: "{app}"
 Source: "install.ps1"; DestDir: "{app}"

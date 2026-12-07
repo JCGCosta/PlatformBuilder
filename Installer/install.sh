@@ -42,13 +42,13 @@ echo "==> Copying application to $APP_DIR"
 mkdir -p "$APP_DIR"
 if command -v rsync >/dev/null; then
   rsync -a --delete --exclude 'venv' --exclude '.venv' --exclude '.git' --exclude '.idea' \
-        --exclude '__pycache__' --exclude 'node_modules' --exclude 'installer' --exclude 'dist' \
+        --exclude '__pycache__' --exclude 'node_modules' --exclude 'Installer' --exclude 'dist' \
         --exclude 'src/generated' --exclude 'tmp' \
         --filter 'P .venv' --filter 'P src/generated' --filter 'P src/settings/session.json' \
         "$SRC_DIR/.." "$APP_DIR/"
 else
   tar -C "$SRC_DIR/.." --exclude=venv --exclude=.venv --exclude=.git --exclude=.idea --exclude=__pycache__ \
-      --exclude=node_modules --exclude=installer --exclude=dist --exclude=src/generated --exclude=tmp -cf - . | tar -C "$APP_DIR" -xf -
+      --exclude=node_modules --exclude=Installer --exclude=dist --exclude=src/generated --exclude=tmp -cf - . | tar -C "$APP_DIR" -xf -
 fi
 
 echo "==> Creating virtual environment and installing requirements"

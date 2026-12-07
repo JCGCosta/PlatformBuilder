@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds dist/PlatformBuilder-linux.tar.gz (extract and run installer/install.sh).
+# Builds dist/PlatformBuilder-linux.tar.gz (extract and run Installer/install.sh).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p dist
