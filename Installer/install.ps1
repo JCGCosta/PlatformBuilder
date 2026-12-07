@@ -11,11 +11,13 @@ try { Start-Transcript -Path (Join-Path $AppDir "install.log") -Append | Out-Nul
 $tmp = Join-Path $env:TEMP "pb_setup"; New-Item -ItemType Directory -Force $tmp | Out-Null
 $defaultPython = Join-Path $env:LOCALAPPDATA "Programs\Python\Python312\python.exe"
 
+# Conda/Anaconda interpreters are skipped on purpose: a venv built from them loads conda's old msvcp140.dll
+# and Qt fails with "DLL load failed while importing QtCore".
 function Find-Python {
     foreach ($c in @("py -3.12","py -3.11","py -3.10","py -3","python")) {
         try {
             $parts = $c -split " "
-            $exe = & $parts[0] @($parts[1..9]) -c "import sys,venv;assert sys.version_info>=(3,10);print(sys.executable)" 2>$null
+            $exe = & $parts[0] @($parts[1..9]) -c "import sys,os,venv;assert sys.version_info>=(3,10);assert not os.path.exists(os.path.join(sys.base_prefix,'conda-meta'));print(sys.executable)" 2>$null
             if ($LASTEXITCODE -eq 0 -and $exe -and $exe -notmatch "WindowsApps") { return $exe }
         } catch {}
     }
@@ -67,7 +69,7 @@ function Step-Venv {
     $python = Find-Python
     if (-not $python) { throw "Python was not found." }
     $venv = Join-Path $AppDir ".venv"
-    & $python -m venv $venv
+    & $python -m venv --clear $venv
     if ($LASTEXITCODE -ne 0) { throw "Could not create the virtual environment." }
     & "$venv\Scripts\python.exe" -m pip install --upgrade pip
     & "$venv\Scripts\python.exe" -m pip install -r (Join-Path $AppDir "requirements.txt")
