@@ -1,5 +1,6 @@
 import ast
 import importlib.util
+import json
 import os
 import queue
 import re
@@ -40,12 +41,34 @@ HINTS = [
     (re.compile(r"No module named '([\w.]+)'"),
      "The Python module '{0}' is not installed in this environment. Install it with pip, or with 'Add Addon' if it is your own package, then run again."),
     (re.compile(r"Cannot find module|ERR_MODULE_NOT_FOUND|Failed to resolve import|Could not resolve"),
-     "A JavaScript dependency of the UI seems to be missing. Delete the 'node_modules' folder of Engines/OntologyToUI and of src/generated/ui, then run again so npm reinstalls them."),
+     "A JavaScript package of the UI is missing. Stop and press RUN again: incomplete installs are repaired automatically. If it persists, delete the 'node_modules' folder of Engines/OntologyToUI and of src/generated/ui and run again."),
     (re.compile(r"EADDRINUSE|Port \d+ is already in use|address already in use|Errno 98|Errno 10048|\b10048\b"),
      "The port is already in use by another program. Pick another port in the RUN dialog or close the program using it."),
     (re.compile(r"npm (?:ERR!|error) (?:code )?(?:ENOTFOUND|ETIMEDOUT|ECONNRESET|EAI_AGAIN)"),
      "npm could not reach the internet to download the UI packages. Check the connection and run again."),
 ]
+
+
+def npm_install_needed(package_dir: Path, check_mtime: bool = False) -> Optional[str]:
+    """Why 'npm install' must run in package_dir (None if node_modules is complete). Checking only that node_modules exists is not
+    enough: an install that was interrupted leaves the folder behind without all the packages."""
+    modules = package_dir / "node_modules"
+    package_json = package_dir / "package.json"
+    marker = modules / ".package-lock.json"  # npm writes it when an install finishes
+    if not modules.is_dir():
+        return "packages not installed yet"
+    if not marker.is_file():
+        return "the previous install did not finish"
+    if check_mtime and package_json.stat().st_mtime > marker.stat().st_mtime:  # only for folders this app writes itself
+        return "package.json changed"
+    try:
+        wanted = json.loads(package_json.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    for name in {**wanted.get("dependencies", {}), **wanted.get("devDependencies", {})}:
+        if not (modules / name).is_dir():
+            return f"package '{name}' is missing"
+    return None
 
 
 class EngineIntegration:
@@ -221,12 +244,15 @@ class EngineIntegration:
         if npm is None:
             log_callback("npm was not found; install Node.js and run 'npm install && npm run dev' in the UI folder.")
             return True
-        # npm install only runs when something is missing, and in the background (the first run downloads packages)
+        # npm install only runs when something is missing or incomplete, and in the background (the first run downloads packages)
         steps = []
-        if not (ENGINE_UI_DIR / "node_modules").is_dir():
+        engine_reason = npm_install_needed(ENGINE_UI_DIR)
+        if engine_reason:
+            log_callback(f"Installing the OntologyToUI packages ({engine_reason}); the first time this can take a few minutes...")
             steps.append([npm, "--prefix", str(ENGINE_UI_DIR), "install", "--no-audit", "--no-fund"])
-        if not (ui_dir / "node_modules" / ".package-lock.json").is_file() or \
-                (ui_dir / "package.json").stat().st_mtime > (ui_dir / "node_modules" / ".package-lock.json").stat().st_mtime:
+        ui_reason = npm_install_needed(ui_dir, check_mtime=True)
+        if ui_reason:
+            log_callback(f"Installing the generated UI packages ({ui_reason})...")
             steps.append([npm, "install", "--no-audit", "--no-fund"])
         steps.append([npm, "run", "dev", "--", "--host", ui_host, "--port", str(ui_port), "--strictPort"])
         command = " && ".join(shlex.join(step) if os.name == "posix" else subprocess.list2cmdline(step) for step in steps)

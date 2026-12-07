@@ -2,9 +2,22 @@
 # Installs Python 3.12 and Node.js 22 per-user (no admin) if missing, creates a venv, installs requirements.
 param(
     [Parameter(Mandatory=$true)][string]$AppDir,
-    [ValidateSet("vcredist","python","node","venv","all")][string]$Step = "all"
+    [ValidateSet("vcredist","python","node","venv","all")][string]$Step = "all",
+    [string]$StatusFile = ""   # the Inno Setup wizard shows the last line written here under its progress bar
 )
 $ErrorActionPreference = "Stop"
+function Say([string]$Message) {
+    Write-Host $Message
+    if ($StatusFile) { try { Add-Content -Path $StatusFile -Value $Message -Encoding ASCII } catch {} }
+}
+# Runs a native command, sending every output line to the log and the wizard. Returns its exit code.
+function Invoke-Logged([string]$Exe, [string[]]$CommandArgs) {
+    $previous = $ErrorActionPreference; $ErrorActionPreference = "Continue"
+    & $Exe @CommandArgs 2>&1 | ForEach-Object { $line = "$_".Trim(); if ($line) { Say $line } }
+    $code = $LASTEXITCODE
+    $ErrorActionPreference = $previous
+    return $code
+}
 $ProgressPreference = "SilentlyContinue"
 $PyVersion = "3.12.8"; $NodeVersion = "22.12.0"
 try { Start-Transcript -Path (Join-Path $AppDir "install.log") -Append | Out-Null } catch {}
@@ -27,11 +40,11 @@ function Find-Python {
 
 function Step-VCRedist {
     # Qt (PySide6) needs a recent Microsoft Visual C++ runtime; an old/missing one gives "DLL load failed while importing QtWidgets".
-    Write-Host "==> Checking Microsoft Visual C++ Redistributable"
+    Say "==> Checking Microsoft Visual C++ Redistributable"
     $key = "HKLM:\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\X64"
     $v = (Get-ItemProperty $key -ErrorAction SilentlyContinue).Version
-    if ($v -and ([version]($v.TrimStart("v")) -ge [version]"14.40")) { Write-Host "Already installed ($v)."; return }
-    Write-Host "Downloading the Visual C++ Redistributable (administrator permission will be requested)..."
+    if ($v -and ([version]($v.TrimStart("v")) -ge [version]"14.40")) { Say "Already installed ($v)."; return }
+    Say "Downloading the Visual C++ Redistributable (administrator permission will be requested)..."
     $inst = Join-Path $tmp "vc_redist.x64.exe"
     Invoke-WebRequest "https://aka.ms/vs/17/release/vc_redist.x64.exe" -OutFile $inst
     $p = Start-Process $inst -ArgumentList "/install","/quiet","/norestart" -Verb RunAs -Wait -PassThru
@@ -40,24 +53,26 @@ function Step-VCRedist {
 }
 
 function Step-Python {
-    Write-Host "==> Checking Python"
-    if (Find-Python) { Write-Host "Python already installed."; return }
-    Write-Host "Downloading Python $PyVersion..."
+    Say "==> Checking Python"
+    if (Find-Python) { Say "Python already installed."; return }
+    Say "Downloading Python $PyVersion (about 25 MB)..."
     $inst = Join-Path $tmp "python-$PyVersion-amd64.exe"
     Invoke-WebRequest "https://www.python.org/ftp/python/$PyVersion/python-$PyVersion-amd64.exe" -OutFile $inst
+    Say "Installing Python $PyVersion..."
     Start-Process $inst -ArgumentList "/quiet","InstallAllUsers=0","PrependPath=1","Include_launcher=0","Include_test=0" -Wait
     if (-not (Test-Path $defaultPython)) { throw "Python installation failed." }
 }
 
 function Step-Node {
-    Write-Host "==> Checking Node.js"
+    Say "==> Checking Node.js"
     $nodeDir = Join-Path $AppDir "runtime\node"
     if ((Get-Command npm -ErrorAction SilentlyContinue) -or (Test-Path (Join-Path $nodeDir "npm.cmd"))) {
-        Write-Host "Node.js already installed."; return
+        Say "Node.js already installed."; return
     }
-    Write-Host "Downloading Node.js $NodeVersion..."
+    Say "Downloading Node.js $NodeVersion (about 30 MB)..."
     $zip = Join-Path $tmp "node.zip"
     Invoke-WebRequest "https://nodejs.org/dist/v$NodeVersion/node-v$NodeVersion-win-x64.zip" -OutFile $zip
+    Say "Extracting Node.js $NodeVersion..."
     Expand-Archive $zip -DestinationPath $tmp -Force
     New-Item -ItemType Directory -Force (Split-Path $nodeDir) | Out-Null
     if (Test-Path $nodeDir) { Remove-Item $nodeDir -Recurse -Force }
@@ -65,17 +80,19 @@ function Step-Node {
 }
 
 function Step-Venv {
-    Write-Host "==> Creating virtual environment and installing requirements"
+    Say "==> Creating virtual environment and installing requirements"
     $python = Find-Python
     if (-not $python) { throw "Python was not found." }
     $venv = Join-Path $AppDir ".venv"
-    & $python -m venv --clear $venv
-    if ($LASTEXITCODE -ne 0) { throw "Could not create the virtual environment." }
-    & "$venv\Scripts\python.exe" -m pip install --upgrade pip
-    & "$venv\Scripts\python.exe" -m pip install -r (Join-Path $AppDir "requirements.txt")
-    if ($LASTEXITCODE -ne 0) { throw "pip install failed." }
+    Say "Creating the virtual environment..."
+    if ((Invoke-Logged $python @("-m","venv","--clear",$venv)) -ne 0) { throw "Could not create the virtual environment." }
+    Say "Updating pip..."
+    Invoke-Logged "$venv\Scripts\python.exe" @("-m","pip","install","--upgrade","pip","--progress-bar","off") | Out-Null
+    Say "Installing the Python packages (this is the longest step)..."
+    if ((Invoke-Logged "$venv\Scripts\python.exe" @("-m","pip","install","-r",(Join-Path $AppDir "requirements.txt"),"--progress-bar","off")) -ne 0) { throw "pip install failed." }
 }
 
+try {
 switch ($Step) {
     "vcredist" { Step-VCRedist }
     "python" { Step-Python }
@@ -83,4 +100,8 @@ switch ($Step) {
     "venv"   { Step-Venv }
     "all"    { Step-VCRedist; Step-Python; Step-Node; Step-Venv }
 }
-Write-Host "Done."
+Say "Done."
+} catch {
+    Say "ERROR: $($_.Exception.Message)"
+    exit 1
+}

@@ -23,6 +23,13 @@ from PySide6.QtGui import QIcon
 from qt_material import apply_stylesheet
 
 def main():
+    if sys.platform == "win32":
+        # Without its own AppUserModelID the taskbar groups the window under pythonw.exe and shows no/the wrong icon
+        import ctypes
+        try:
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("IPB.PlatformBuilder")
+        except (AttributeError, OSError):
+            pass
     app = QApplication(sys.argv)
     
     # Apply a modern dark theme
@@ -30,6 +37,7 @@ def main():
     
     app.setWindowIcon(QIcon(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'icon.png')))
     window = MainWindow(app)
+    window.setWindowIcon(app.windowIcon())
     window.show()
     sys.exit(app.exec())
 
