@@ -206,8 +206,11 @@ class ProjectManager():
     @staticmethod
     def translate_keys(placed: list, connections: list, key_map: dict):
         """The placed concepts and connections with their concept keys replaced according to key_map."""
-        return ([{**p, "key": key_map.get(p.get("key"), p.get("key"))} for p in placed],
-                [{**c, "src": key_map.get(c["src"], c["src"]), "dst": key_map.get(c["dst"], c["dst"])} for c in connections])
+        def tr(key):  # 'Pkg/Group/Name#2' follows 'Pkg/Group/Name'
+            base, sep, number = (key or "").partition("#")
+            return key_map.get(base, base) + sep + number if base in key_map else key
+        return ([{**p, "key": tr(p.get("key"))} for p in placed],
+                [{**c, "src": tr(c["src"]), "dst": tr(c["dst"])} for c in connections])
 
     def package_dir(self, package: str) -> Path:
         return next(self.resolve_concepts_source(x) for x in self.proj_data["concepts_sources"] if Path(x).name == package)

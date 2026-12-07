@@ -7,6 +7,7 @@ layout:AppLayout rdf:type layout:Layout ;
     layout:hasApiBaseUrl "http://127.0.0.1:5000" ;
     layout:hasBusinessModelOntology "/ontologies/api/ASE_pkg/MarketMechanisms/TOUFIT.ttl" ;
     layout:hasBusinessModelOntology "/ontologies/api/ASE_pkg/Simulators/ECGeoLocationBasedSimulator.ttl" ;
+    layout:hasBusinessModelOntology "/ontologies/api/UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing.ttl" ;
     layout:hasBusinessModelOntology "/ontologies/api/UPB_pkg/Connectors/ERedesAPIConnector.ttl" ;
     layout:hasBusinessModelOntology "/ontologies/api/UPB_pkg/FileInterface/CommunityConsGenCSVUpload.ttl" ;
     layout:hasBusinessModelOntology "/ontologies/api/UPB_pkg/MarketMechanisms/DBMMarketMechanism.ttl" ;

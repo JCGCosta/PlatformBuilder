@@ -5,10 +5,17 @@ from typing import Callable, List, Optional
 
 from PySide6.QtWidgets import (QGraphicsView, QGraphicsScene, QGraphicsItem, QGraphicsRectItem,
                                QGraphicsPathItem, QGraphicsSimpleTextItem, QGraphicsLineItem, QMenu, QInputDialog)
-from PySide6.QtGui import QBrush, QPen, QColor, QPainter, QPainterPath, QFont, QFontMetrics
-from PySide6.QtCore import Qt, Signal, QPointF, QTimer
+from PySide6.QtGui import QCursor, QBrush, QPen, QColor, QPainter, QPainterPath, QFont, QFontMetrics
+from PySide6.QtCore import Qt, Signal, QPointF, QRectF, QTimer
 
 from core.catalog import Concept, ComposedBusinessModel, Link, UI_OBJECT_SCHEMAS
+
+# Canvas (scene) size and behaviour
+CANVAS_RECT = (0, 0, 4000, 2000)  # initial x, y, width, height
+EDGE_MARGIN = 300  # the canvas grows so that no module is closer than this (scene units) to one of its edges
+EDGE_GROW = 600    # ...and by this much each time, so that it does not grow at every pixel while dragging
+HISTORY_LIMIT = 100  # undo steps kept
+ZOOM_MIN, ZOOM_MAX, ZOOM_STEP = 0.2, 3.0, 1.15  # zoom limits and factor per wheel notch (Ctrl + wheel)
 
 TITLE_HEIGHT = 36
 PORT_HEIGHT, PORT_GAP, PORT_MARGIN, PORT_PADDING = 24, 6, 10, 14
@@ -178,7 +185,26 @@ class ConceptItem(QGraphicsRectItem):
             for port in self.ports():
                 for line in port.connections:
                     line.update_position()
+            if self.scene() is not None and hasattr(self.scene(), "grow_to_fit"):
+                self.scene().grow_to_fit(self.sceneBoundingRect())
         return super().itemChange(change, value)
+
+
+class CanvasScene(QGraphicsScene):
+    """The canvas grows (never shrinks while it is used) when a module gets closer than EDGE_MARGIN to an edge."""
+    grown = Signal(float, float)  # how much it grew to the left and to the top: the view compensates it
+
+    def grow_to_fit(self, item_rect: QRectF):
+        rect = self.sceneRect()
+        need = item_rect.adjusted(-EDGE_MARGIN, -EDGE_MARGIN, EDGE_MARGIN, EDGE_MARGIN)
+        left = EDGE_GROW * -(-(rect.left() - need.left()) // EDGE_GROW) if need.left() < rect.left() else 0
+        top = EDGE_GROW * -(-(rect.top() - need.top()) // EDGE_GROW) if need.top() < rect.top() else 0
+        right = EDGE_GROW * -(-(need.right() - rect.right()) // EDGE_GROW) if need.right() > rect.right() else 0
+        bottom = EDGE_GROW * -(-(need.bottom() - rect.bottom()) // EDGE_GROW) if need.bottom() > rect.bottom() else 0
+        if left or top or right or bottom:
+            self.setSceneRect(rect.adjusted(-left, -top, right, bottom))
+            if left or top:
+                self.grown.emit(left, top)
 
 
 class Canvas(QGraphicsView):
@@ -188,8 +214,10 @@ class Canvas(QGraphicsView):
     def __init__(self, concept_lookup: Optional[Callable[[str], Optional[Concept]]] = None):
         super().__init__()
         self.concept_lookup = concept_lookup or (lambda key: None)
-        self.scene = QGraphicsScene(0, 0, 4000, 2000)
+        self.scene = CanvasScene(*CANVAS_RECT)
+        self.scene.grown.connect(self._on_scene_grown)
         self.setScene(self.scene)
+        self.setTransformationAnchor(QGraphicsView.ViewportAnchor.AnchorUnderMouse)
         self.setRenderHint(QPainter.RenderHint.Antialiasing)
         self.setDragMode(QGraphicsView.DragMode.RubberBandDrag)
         self.setAcceptDrops(True)
@@ -201,6 +229,30 @@ class Canvas(QGraphicsView):
         self._pending_view: Optional[tuple] = None  # a position asked before the view had its final size
         for bar in (self.horizontalScrollBar(), self.verticalScrollBar()):
             bar.valueChanged.connect(lambda _=None: self.view_moved.emit(*self.view_position()))
+        self.zoom = 1.0
+        self._clipboard = None  # copied modules: {"concepts": [{"key", "dx", "dy", "label"}], "connections": [(src idx, out, dst idx, in)]}
+        self._batching = False  # True while many changes are applied at once: the pipelines are composed at the end
+        self._history, self._history_at = [self.serialize()], 0  # snapshots of the canvas, for undo/redo
+
+    # -- zoom and canvas size -----------------------------------------------
+    def _on_scene_grown(self, left: float, top: float):
+        """Growing to the left/top moves the origin of the scrollbars: scroll by the same amount to keep what is seen in place."""
+        if self._pending_view is None:  # while a position is being restored it is applied afterwards
+            self.horizontalScrollBar().setValue(self.horizontalScrollBar().value() + round(left * self.zoom))
+            self.verticalScrollBar().setValue(self.verticalScrollBar().value() + round(top * self.zoom))
+
+    def set_zoom(self, zoom: float):
+        zoom = max(ZOOM_MIN, min(ZOOM_MAX, zoom))
+        self.scale(zoom / self.zoom, zoom / self.zoom)
+        self.zoom = zoom
+
+    def wheelEvent(self, event):
+        """Ctrl + wheel zooms around the mouse; the wheel alone scrolls as usual."""
+        if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            self.set_zoom(self.zoom * (ZOOM_STEP if event.angleDelta().y() > 0 else 1 / ZOOM_STEP))
+            event.accept()
+        else:
+            super().wheelEvent(event)
 
     # -- visible area -------------------------------------------------------
     def view_position(self) -> tuple:
@@ -248,14 +300,105 @@ class Canvas(QGraphicsView):
     def _port_at(self, view_pos) -> Optional[PortItem]:
         return next((i for i in self.scene.items(self.mapToScene(view_pos)) if isinstance(i, PortItem)), None)
 
+    # -- undo / redo --------------------------------------------------------
+    def reset_history(self):
+        """Forgets the undo steps: the canvas as it is now is the starting point (a project was loaded)."""
+        self._history, self._history_at = [self.serialize()], 0
+
+    def _commit(self):
+        """Records the canvas as a new undo step if something changed since the last one."""
+        state = self.serialize()
+        if state == self._history[self._history_at]:
+            return
+        del self._history[self._history_at + 1:]  # a new change discards what could be redone
+        self._history.append(state)
+        self._history = self._history[-HISTORY_LIMIT:]
+        self._history_at = len(self._history) - 1
+
+    def undo(self):
+        if self._history_at > 0:
+            self._history_at -= 1
+            self._load_state(self._history[self._history_at])
+
+    def redo(self):
+        if self._history_at < len(self._history) - 1:
+            self._history_at += 1
+            self._load_state(self._history[self._history_at])
+
+    def _load_state(self, state):
+        """Replaces the content of the canvas by a serialized state (the size and zoom of the canvas are kept)."""
+        concepts, connections = state
+        self._batching = True
+        try:
+            self.scene.clear()
+            self._drag_source = self._drag_line = None
+            for placed in concepts:
+                concept = self.concept_lookup(placed["key"])
+                if concept is None:
+                    continue
+                if placed.get("label"):
+                    concept = replace(concept, label=placed["label"])
+                self.add_concept(concept, placed["x"], placed["y"])
+            for c in connections:
+                self.connect_by_name(c["src"], c["out"], c["dst"], c["in"])
+        finally:
+            self._batching = False
+        self.refresh_business_models()
+
+    # -- copy / paste -------------------------------------------------------
+    def copy_selection(self):
+        items = [i for i in self.concept_items() if i.isSelected()]
+        if not items:
+            return
+        x0, y0 = min(i.pos().x() for i in items), min(i.pos().y() for i in items)
+        index = {id(i): n for n, i in enumerate(items)}
+        self._clipboard = {
+            "concepts": [{"key": i.concept.key, "dx": i.pos().x() - x0, "dy": i.pos().y() - y0, "label": i.concept.label}
+                         for i in items],
+            # only the connections between copied modules are copied
+            "connections": [(index[id(l.source.owner)], l.source.name, index[id(l.dest.owner)], l.dest.name)
+                            for l in self.connection_lines() if id(l.source.owner) in index and id(l.dest.owner) in index]}
+
+    def paste(self):
+        """Pastes the copied modules (and the connections among them) as new instances, at the mouse if it is over the canvas."""
+        if not self._clipboard:
+            return
+        cursor = self.viewport().mapFromGlobal(QCursor.pos())
+        origin = self.mapToScene(cursor if self.viewport().rect().contains(cursor) else self.viewport().rect().center())
+        self.scene.clearSelection()
+        created = []
+        self._batching = True
+        try:
+            for placed in self._clipboard["concepts"]:
+                concept = self.concept_lookup(placed["key"])
+                if concept is None:
+                    created.append(None)
+                    continue
+                taken = {i.concept.instance for i in self.concept_items() if i.concept.base_key == concept.base_key}
+                concept = replace(concept, instance=next(n for n in itertools.count(1) if n not in taken),
+                                  label=placed["label"])
+                created.append(self.add_concept(concept, origin.x() + placed["dx"], origin.y() + placed["dy"]))
+            for src, out, dst, inp in self._clipboard["connections"]:
+                if created[src] and created[dst]:
+                    self.connect_ports(created[src].port(out, True), created[dst].port(inp, False))
+        finally:
+            self._batching = False
+        for item in created:
+            if item:
+                item.setSelected(True)
+        self.refresh_business_models()
+        self._commit()
+
     # -- model ------------------------------------------------------------
     def clear_canvas(self):
         self.scene.clear()
+        self.scene.setSceneRect(*CANVAS_RECT)
         self.refresh_business_models()
 
     def add_concept(self, concept: Concept, x: float, y: float) -> ConceptItem:
         item = ConceptItem(concept, x, y)
         self.scene.addItem(item)
+        self.scene.grow_to_fit(item.sceneBoundingRect())
         self.refresh_business_models()
         return item
 
@@ -280,6 +423,8 @@ class Canvas(QGraphicsView):
         """A business model is a pipeline: a final concept (one whose outputs feed nothing) with everything upstream
         of it, ordered so that producers run before consumers. An input fed by several outputs is an alternative:
         each choice of one source per such input is its own business model."""
+        if self._batching:
+            return
         by_id = {id(i): i for i in self.concept_items() if not i.concept.is_ui_object}
         links = {}  # (src id, dst id) -> Link, for every connection between concepts
         shown = []  # links from an output to a UI object: not part of any pipeline, shown by the models having the source
@@ -309,8 +454,24 @@ class Canvas(QGraphicsView):
         for key in links:
             feeding.setdefault((key[1], key[2]), []).append(key)
 
+        # Inputs that can be fed by the same set of producers are the same choice (a simulator or a CSV upload for
+        # the consumption data of several modules). A valid pipeline makes that choice once: it cannot take the data
+        # of one module from the simulator and the data of another, in the same pipeline, from the CSV.
+        alternatives = {}  # (dst id, input name) -> the set of producers that can feed it (only inputs with a choice)
+        for slot, keys in feeding.items():
+            if len(keys) > 1:
+                alternatives[slot] = frozenset(key[0] for key in keys)
+
+        def conflicts(links_chosen) -> bool:
+            picked = {}  # set of alternatives -> producers picked from it, over every input with that set
+            for key in links_chosen:
+                options = alternatives.get((key[1], key[2]))
+                if options is not None:
+                    picked.setdefault(options, set()).add(key[0])
+            return any(len(producers) > 1 for producers in picked.values())
+
         def expand(done, pending, chosen):
-            """Yields (concepts, links) for every way of picking one source per fed input, upstream of `pending`."""
+            """Yields (concepts, links) for every valid way of picking one source per fed input, upstream of `pending`."""
             if not pending:
                 yield done, chosen
                 return
@@ -321,6 +482,8 @@ class Canvas(QGraphicsView):
             # take its source from the same producer (otherwise A.x + B.y and B.x + A.y would be extra pipelines)
             consistent = [c for c in choices if len({key[0] for key in c if len(feeding[(key[1], key[2])]) > 1}) <= 1]
             for choice in consistent or choices:
+                if conflicts(chosen | set(choice)):
+                    continue  # mixes two alternatives of the same data in one pipeline: not a valid pipeline
                 producers = {key[0] for key in choice}
                 yield from expand(done | {node}, (pending - {node}) | (producers - done - {node}), chosen | set(choice))
 
@@ -396,11 +559,27 @@ class Canvas(QGraphicsView):
             self._set_targets_highlight(None)
             if target:
                 self.connect_ports(source, target)
+                self._commit()
             return
         super().mouseReleaseEvent(event)
+        self._commit()  # a module may have been moved
 
     def keyPressEvent(self, event):
-        if event.key() in (Qt.Key.Key_Delete, Qt.Key.Key_Backspace):
+        ctrl = bool(event.modifiers() & Qt.KeyboardModifier.ControlModifier)
+        shift = bool(event.modifiers() & Qt.KeyboardModifier.ShiftModifier)
+        if ctrl and event.key() == Qt.Key.Key_Z:
+            self.redo() if shift else self.undo()
+        elif ctrl and event.key() == Qt.Key.Key_Y:
+            self.redo()
+        elif ctrl and event.key() == Qt.Key.Key_C:
+            self.copy_selection()
+        elif ctrl and event.key() == Qt.Key.Key_V:
+            self.paste()
+        elif event.modifiers() & Qt.KeyboardModifier.ControlModifier and event.key() in (
+                Qt.Key.Key_0, Qt.Key.Key_Plus, Qt.Key.Key_Equal, Qt.Key.Key_Minus):
+            self.set_zoom(1.0 if event.key() == Qt.Key.Key_0 else
+                          self.zoom * (1 / ZOOM_STEP if event.key() == Qt.Key.Key_Minus else ZOOM_STEP))
+        elif event.key() in (Qt.Key.Key_Delete, Qt.Key.Key_Backspace):
             for item in self.scene.selectedItems():
                 if isinstance(item, ConnectionLine):
                     item.detach()
@@ -410,6 +589,7 @@ class Canvas(QGraphicsView):
                             line.detach()
                     self.scene.removeItem(item)
             self.refresh_business_models()
+            self._commit()
         else:
             super().keyPressEvent(event)
 
@@ -425,7 +605,8 @@ class Canvas(QGraphicsView):
             name, ok = QInputDialog.getText(self, "Rename", f"Name of this {item.concept.ui_format.lower()}:", text=item.concept.title)
             if ok and name.strip():
                 item.rename(name)
-                self.refresh_business_models()  # the name is also the title of its visualization in the generated platform
+                self.refresh_business_models()
+                self._commit()  # the name is also the title of its visualization in the generated platform
 
     # -- drag and drop from the concept toolbox ---------------------------------
     def dragEnterEvent(self, event):
@@ -440,10 +621,10 @@ class Canvas(QGraphicsView):
         event.acceptProposedAction()
         if concept is None:
             return
-        if concept.is_ui_object:  # UI objects can be placed as many times as wanted, each one with its own number
-            taken = {i.concept.instance for i in self.concept_items() if i.concept.key.partition("#")[0] == concept.key.partition("#")[0]}
-            concept = replace(concept, instance=next(n for n in itertools.count(1) if n not in taken))
-        elif any(i.concept is concept for i in self.concept_items()):
-            return  # each concept is placed once
+        # Any module can be placed as many times as wanted, each one with its own number. The instances share the
+        # module's ontology, so dropping it again adds a node to the canvas but not an endpoint to the API.
+        taken = {i.concept.instance for i in self.concept_items() if i.concept.base_key == concept.base_key}
+        concept = replace(concept, instance=next(n for n in itertools.count(1) if n not in taken))
         pos = self.mapToScene(event.position().toPoint())
         self.add_concept(concept, pos.x(), pos.y())
+        self._commit()

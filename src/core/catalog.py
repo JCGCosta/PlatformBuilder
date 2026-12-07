@@ -40,7 +40,8 @@ class Concept:
     inputs: List[DataItem] = field(default_factory=list)   # bm:hasParameter
     outputs: List[DataItem] = field(default_factory=list)  # bm:hasOutputMetadata
     ui_format: str = ""  # a UI object of PlatformBuilder (Graph, Table, Text or Image), not a concept: it has no endpoint
-    instance: int = 1    # UI objects can be placed many times in the canvas: Graph, Graph#2, Graph#3...
+    instance: int = 1    # any module can be placed many times in the canvas: Name, Name#2, Name#3... All the instances
+                         # of a module share its .ttl/.py, so they are one endpoint of the API; only the canvas node repeats
     label: str = ""      # name given by the user to a UI object; the key (with the instance) stays its unique id
 
     @property
@@ -56,6 +57,16 @@ class Concept:
         """For a UI object: whether an output of this type can be linked to its Data input."""
         accepted = UI_OBJECT_ACCEPTS[self.ui_format][0]
         return accepted is None or type_.split("[")[0].strip().lower() in accepted
+
+    @property
+    def base_key(self) -> str:
+        """The key shared by every instance of this module (and of its endpoint)."""
+        return self.key.partition("#")[0]
+
+    @property
+    def unique_name(self) -> str:
+        """Name that tells the instances apart where identifiers are needed (views)."""
+        return self.name if self.instance == 1 else f"{self.name}_{self.instance}"
 
     @property
     def title(self) -> str:
@@ -80,7 +91,7 @@ class ComposedBusinessModel:
 
     @property
     def name(self) -> str:
-        return "_".join(c.name for c in self.concepts)
+        return "_".join(c.unique_name for c in self.concepts)
 
     def fed(self, concept: Concept) -> Dict[str, Link]:
         return {l.inp: l for l in self.links if l.dst is concept}
@@ -92,7 +103,7 @@ class ComposedBusinessModel:
         counts = {}
         for _, d in free:
             counts[d.name] = counts.get(d.name, 0) + 1
-        return [(d.name if counts[d.name] == 1 else f"{c.name}_{d.name}", c, d) for c, d in free]
+        return [(d.name if counts[d.name] == 1 else f"{c.unique_name}_{d.name}", c, d) for c, d in free]
 
 
 UI_OBJECT_PACKAGE, UI_OBJECT_GROUP = "PlatformBuilder", "UI"
@@ -142,13 +153,17 @@ def ui_objects() -> Dict[str, Concept]:
                 ui_format=fmt) for fmt in UI_OBJECT_FORMATS)}
 
 
-def ui_object_instance(objects: Dict[str, Concept], key: str):
-    """The UI object for a key such as 'PlatformBuilder/UI/Graph#2' (None if it is not one), as its own instance."""
+def concept_instance(concepts: Dict[str, Concept], key: str):
+    """The module for a key such as 'PlatformBuilder/UI/Graph#2' or 'UPB_pkg/Optimization/ADMMOptimization#2'
+    (None if there is none), as its own instance. Instances share the template's ontology, hence its endpoint."""
     base, _, number = key.partition("#")
-    template = objects.get(base)
+    template = concepts.get(base)
     if template is None or (number and not number.isdigit()):
         return None
     return replace(template, instance=int(number) if number else 1)
+
+
+ui_object_instance = concept_instance  # UI objects were the first modules that could be placed many times
 
 
 def _package_root(ttl_path: Path, selected_root: Path):

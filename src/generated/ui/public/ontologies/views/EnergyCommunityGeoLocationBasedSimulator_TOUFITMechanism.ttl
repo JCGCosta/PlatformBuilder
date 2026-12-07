@@ -4,8 +4,7 @@
 
 view:pipeline a ui:Pipeline ;
     ui:hasDisplay view:display_1,
-        view:display_2,
-        view:display_3 ;
+        view:display_2 ;
     ui:hasLink view:link_1,
         view:link_2,
         view:link_3,
@@ -19,25 +18,18 @@ view:pipeline a ui:Pipeline ;
     ui:order 1 .
 
 view:display_1 a ui:PipelineDisplay ;
-    ui:hasDisplayFormat "Text" ;
-    ui:hasSourceOutput "community_aggregated_billing_to_text" ;
-    ui:hasSourceStep view:step_ASE_pkg_MarketMechanisms_TOUFITMechanism ;
-    ui:hasTitle "CommunityAggregatedBilling" ;
-    ui:order 1 .
-
-view:display_2 a ui:PipelineDisplay ;
-    ui:hasDisplayFormat "Graph" ;
-    ui:hasSourceOutput "community_aggregated_data_to_plot" ;
-    ui:hasSourceStep view:step_ASE_pkg_Simulators_EnergyCommunityGeoLocationBasedSimulator ;
-    ui:hasTitle "CommunityAggregatedConsGenGraph" ;
-    ui:order 2 .
-
-view:display_3 a ui:PipelineDisplay ;
     ui:hasDisplayFormat "Table" ;
     ui:hasSourceOutput "billing_per_member_to_table" ;
     ui:hasSourceStep view:step_ASE_pkg_MarketMechanisms_TOUFITMechanism ;
     ui:hasTitle "BillingPerMemberTable" ;
-    ui:order 3 .
+    ui:order 1 .
+
+view:display_2 a ui:PipelineDisplay ;
+    ui:hasDisplayFormat "Text" ;
+    ui:hasSourceOutput "community_aggregated_billing_to_text" ;
+    ui:hasSourceStep view:step_ASE_pkg_MarketMechanisms_TOUFITMechanism ;
+    ui:hasTitle "CommunityAggregatedBilling" ;
+    ui:order 2 .
 
 view:input_1 a ui:PipelineInput ;
     ui:hasInputName "ECConfiguration" ;

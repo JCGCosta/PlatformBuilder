@@ -203,7 +203,7 @@ class UIGenerator:
         taken, views = set(), []
         for bm in business_models:
             view_id = _view_id(bm.name, taken)
-            title = " → ".join(c.name for c in bm.concepts)
+            title = " → ".join(c.title for c in bm.concepts)
             (views_dir / f"{view_id}.ttl").write_text(self.view_ttl(bm, view_id, title), encoding="utf-8")
             views.append((f"/ontologies/views/{view_id}.ttl", title, bool(bm.links)))
         manifest = {"views": [
@@ -232,7 +232,7 @@ class UIGenerator:
             g.add((pipeline, UI.hasStep, node))
             g.add((node, RDF.type, UI.PipelineStep))
             g.add((node, UI.hasBusinessModel, URIRef(concept.uri)))
-            g.add((node, UI.hasTitle, Literal(concept.name)))
+            g.add((node, UI.hasTitle, Literal(concept.title)))
             g.add((node, UI.order, Literal(order, datatype=XSD.integer)))
         for i, link in enumerate(bm.links, start=1):
             node = ns[f"link_{i}"]

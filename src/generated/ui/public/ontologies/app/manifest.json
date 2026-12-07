@@ -5,28 +5,36 @@
       "name": "Business Models",
       "views": [
         {
-          "name": "CommunityConsGenCSVUpload → TOUFITMechanism",
-          "file": "/ontologies/views/CommunityConsGenCSVUpload_TOUFITMechanism.ttl"
-        },
-        {
           "name": "EnergyCommunityGeoLocationBasedSimulator → TOUFITMechanism",
           "file": "/ontologies/views/EnergyCommunityGeoLocationBasedSimulator_TOUFITMechanism.ttl"
         },
         {
-          "name": "CommunityConsGenCSVUpload → ERedesAPIConnector → DistanceBasedMatchingMechanism → ADMMOptimization",
-          "file": "/ontologies/views/CommunityConsGenCSVUpload_ERedesAPIConnector_DistanceBasedMatchingMechanism_ADMMOptimization.ttl"
+          "name": "EnergyCommunityGeoLocationBasedSimulator 2 → SupplyDemandMatchingMechanism → ADMMOptimization",
+          "file": "/ontologies/views/EnergyCommunityGeoLocationBasedSimulator_2_SupplyDemandMatchingMechanism_ADMMOptimization.ttl"
         },
         {
-          "name": "EnergyCommunityGeoLocationBasedSimulator → ERedesAPIConnector → DistanceBasedMatchingMechanism → ADMMOptimization",
-          "file": "/ontologies/views/EnergyCommunityGeoLocationBasedSimulator_ERedesAPIConnector_DistanceBasedMatchingMechanism_ADMMOptimization.ttl"
+          "name": "EnergyCommunityGeoLocationBasedSimulator 3 → ERedesAPIConnector 2 → DistanceBasedMatchingMechanism 2 → ADMMOptimization 2",
+          "file": "/ontologies/views/EnergyCommunityGeoLocationBasedSimulator_3_ERedesAPIConnector_2_DistanceBasedMatchingMechanism_2_ADMMOptimization_2.ttl"
         },
         {
-          "name": "CommunityConsGenCSVUpload → SupplyDemandMatchingMechanism → ADMMOptimization",
-          "file": "/ontologies/views/CommunityConsGenCSVUpload_SupplyDemandMatchingMechanism_ADMMOptimization.ttl"
+          "name": "EnergyCommunityGeoLocationBasedSimulator 4 → ERedesAPIConnector 3 → TOUFITMechanism 3 → DistanceBasedMatchingMechanism 3 → SupplyDemandMatchingMechanism 3 → ADMMOptimization 6 → ADMMOptimization 5 → SDM_DBM_TOUFIT_Comparing",
+          "file": "/ontologies/views/EnergyCommunityGeoLocationBasedSimulator_4_ERedesAPIConnector_3_TOUFITMechanism_3_DistanceBasedMatchingMechanism_3_SupplyDemandMatchingMechanism_3_ADMMOptimization_6_ADMMOptimization_5_SDM_DBM_TOUFIT_Comparing.ttl"
         },
         {
-          "name": "EnergyCommunityGeoLocationBasedSimulator → SupplyDemandMatchingMechanism → ADMMOptimization",
-          "file": "/ontologies/views/EnergyCommunityGeoLocationBasedSimulator_SupplyDemandMatchingMechanism_ADMMOptimization.ttl"
+          "name": "CommunityConsGenCSVUpload → TOUFITMechanism 2",
+          "file": "/ontologies/views/CommunityConsGenCSVUpload_TOUFITMechanism_2.ttl"
+        },
+        {
+          "name": "CommunityConsGenCSVUpload 2 → SupplyDemandMatchingMechanism 2 → ADMMOptimization 3",
+          "file": "/ontologies/views/CommunityConsGenCSVUpload_2_SupplyDemandMatchingMechanism_2_ADMMOptimization_3.ttl"
+        },
+        {
+          "name": "CommunityConsGenCSVUpload 3 → ERedesAPIConnector → DistanceBasedMatchingMechanism → ADMMOptimization 4",
+          "file": "/ontologies/views/CommunityConsGenCSVUpload_3_ERedesAPIConnector_DistanceBasedMatchingMechanism_ADMMOptimization_4.ttl"
+        },
+        {
+          "name": "CommunityConsGenCSVUpload 4 → ERedesAPIConnector 4 → TOUFITMechanism 4 → DistanceBasedMatchingMechanism 4 → SupplyDemandMatchingMechanism 4 → ADMMOptimization 8 → ADMMOptimization 7 → SDM_DBM_TOUFIT_Comparing 2",
+          "file": "/ontologies/views/CommunityConsGenCSVUpload_4_ERedesAPIConnector_4_TOUFITMechanism_4_DistanceBasedMatchingMechanism_4_SupplyDemandMatchingMechanism_4_ADMMOptimization_8_ADMMOptimization_7_SDM_DBM_TOUFIT_Comparing_2.ttl"
         }
       ]
     }

@@ -12,7 +12,7 @@ from core.catalog import Concept, ComposedBusinessModel
 from core.ui_generator import UIGenerator
 
 PLATFORM_ROOT = Path(__file__).resolve().parents[2]
-ENGINE_UI_DIR = PLATFORM_ROOT / "OntologyToUI"
+ENGINE_UI_DIR = PLATFORM_ROOT / "Engines" / "OntologyToUI"
 
 # The UI runs in the browser at another origin and calls every endpoint of a pipeline from there, so the API allows it
 RUN_API_TEMPLATE = '''

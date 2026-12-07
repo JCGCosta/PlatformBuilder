@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (QDialog, QDialogButtonBox, QMessageBox, QWidget, 
 from PySide6.QtGui import QDrag, QDesktopServices, QIcon
 from PySide6.QtCore import Qt, QMimeData, QUrl, QTimer
 
-from core.catalog import ui_objects, ui_object_instance
+from core.catalog import ui_objects, concept_instance
 from core.engine_integration import EngineIntegration
 from core.project_manager import ProjectManager
 from core.ui_generator import DEFAULT_UI_SETTINGS, UI_SETTINGS_FILE, load_ui_settings, save_ui_settings
@@ -302,8 +302,9 @@ class UserPanel(QWidget):
             self.main_window.status_bar.showMessage(f"Number of Matching Business Models: {matching}")
 
     def find_concept(self, key: str):
-        """A concept of the project or one of the UI objects of the platform (each call gives a new UI object)."""
-        return ui_object_instance(self.ui_objects, key or "") or self.concepts.concepts.get(key)
+        """A concept of the project or one of the UI objects of the platform (each call gives a new instance; 'Key#2' is its second instance)."""
+        key = key or ""
+        return concept_instance(self.ui_objects, key) or concept_instance(self.concepts.concepts, key)
 
     def _refresh_toolbox(self):
         self.toolbox.add_concepts_tree(self.concepts.get_tree_data())
@@ -339,6 +340,7 @@ class UserPanel(QWidget):
         for c in info.get("connections", []) if connections is None else connections:
             self.canvas.connect_by_name(c["src"], c["out"], c["dst"], c["in"])
         self.canvas.set_view_position(*(view or self.project_manager.get_canvas_view()))
+        self.canvas.reset_history()  # undo does not go back to before the project was loaded
         QTimer.singleShot(0, lambda: setattr(self, "_restoring_view", False))
 
     def load_concepts(self):
