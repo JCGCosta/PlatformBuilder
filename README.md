@@ -186,7 +186,7 @@ Inside a project folder:
 
 Platform Builder was created in the **SMARTLEM** research project, whose application is **Local Electricity Market (LEM)** business models: pairing a *LEM simulator* with a *market clearing mechanism* and comparing econometric and efficiency results. The diagram below describes that application's user stories. It is **one use case**, not a limitation of the tool: there the "concepts" are simulators and market mechanisms (packages such as `ASE_pkg`, `UAB_pkg`, `UPB_pkg`), but you can load any other kind of packages.
 
-![SmartLEM user stories](SystemUserStories.jpg)
+![SmartLEM user stories](Documentation/SystemUserStories.jpg)
 
 | Stage | User | What happens |
 |-------|------|--------------|
