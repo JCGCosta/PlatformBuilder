@@ -6,8 +6,9 @@ from PySide6.QtWidgets import (QDialog, QDialogButtonBox, QMessageBox, QWidget, 
                              QListWidgetItem, QLabel, QPushButton, QSplitter, QFileDialog, QSizePolicy, QTextEdit,
                              QFormLayout, QLineEdit, QSpinBox, QMenu, QCheckBox)
 from PySide6.QtGui import QDrag, QDesktopServices, QIcon
-from PySide6.QtCore import Qt, QMimeData, QUrl, QTimer
+from PySide6.QtCore import Qt, QMimeData, QUrl, QTimer, QProcess
 
+from core import addons
 from core.catalog import ui_objects, concept_instance
 from core.engine_integration import EngineIntegration
 from core.project_manager import ProjectManager
@@ -134,6 +135,9 @@ class UserPanel(QWidget):
         self.btn_settings = QPushButton("Settings")
         self.btn_help = QPushButton("Help")
         self.btn_load_concepts = QPushButton("Load Concept Package")
+        self.btn_addons = QPushButton("Add Addon")
+        self.btn_addons.setToolTip("Install a Python package from your machine (a folder with setup.py) so the concepts can import it")
+        self.addon_process = None
 
         self.btn_ui_settings = QPushButton("UI Config")
         self.btn_ui_settings.setToolTip("Header title, footer text, sidebar group names and sizes of the generated web UI")
@@ -142,12 +146,13 @@ class UserPanel(QWidget):
         self._set_run_button(False)
         # Detects the API process ending by itself so the button goes back to RUN
         self.run_watch = QTimer(self)
-        self.run_watch.timeout.connect(lambda: self._set_run_button(self.engine_integration.is_running()))
-        self.run_watch.start(1000)
+        self.run_watch.timeout.connect(self._poll_engines)
+        self.run_watch.start(250)
         
         self.toolbar.addWidget(self.btn_project)
         self.toolbar.addWidget(self.btn_help)
         self.toolbar.addWidget(self.btn_settings)
+        self.toolbar.addWidget(self.btn_addons)
         self.toolbar.addStretch()
         self.toolbar.addWidget(self.btn_ui_settings)
         self.toolbar.addWidget(self.btn_run)
@@ -214,6 +219,7 @@ class UserPanel(QWidget):
         self.btn_help.clicked.connect(self.open_help)
         self.btn_settings.clicked.connect(self.open_settings)
         self.btn_ui_settings.clicked.connect(self.open_ui_settings)
+        self.btn_addons.clicked.connect(self.add_addon)
         
         # Connect Run button
         self.btn_run.clicked.connect(self.run_engines)
@@ -412,6 +418,47 @@ class UserPanel(QWidget):
         self.reload_concepts()  # drops the removed concepts from the canvas
         self.output_console.insertPlainText(f"Removed {what}.\n")
 
+    def add_addon(self):
+        """Installs a Python package from a folder on this machine (pip install -e) into the environment running the IDE and the API."""
+        folder = QFileDialog.getExistingDirectory(self, "Select the addon (a Python package folder with setup.py)")
+        if not folder:
+            return
+        try:
+            name = addons.package_name(folder)
+        except addons.AddonError as e:
+            self._show_error("Cannot add addon", str(e))
+            return
+        version = addons.installed_version(name)
+        if version:
+            QMessageBox.information(self, "Addon already installed", f"'{name}' {version} is already installed in this environment.\nNothing to do.")
+            self.output_console.insertPlainText(f"Addon {name} {version} is already installed.\n")
+            return
+        if QMessageBox.question(self, "Install addon", f"Install '{name}' from\n{folder}\n\nin editable mode (pip install -e)? "
+                                "Its dependencies are downloaded, so this needs an internet connection and may take a few minutes.") != QMessageBox.StandardButton.Yes:
+            return
+        cmd = addons.pip_command(folder)
+        self.output_console.insertPlainText(f"Installing addon {name}: {' '.join(cmd)}\n")
+        self.btn_addons.setEnabled(False)
+        self.addon_process = QProcess(self)
+        self.addon_process.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
+        self.addon_process.readyReadStandardOutput.connect(
+            lambda: self.output_console.insertPlainText(bytes(self.addon_process.readAllStandardOutput()).decode("utf-8", "replace")))
+        self.addon_process.finished.connect(lambda code, _status: self._addon_install_finished(name, code))
+        self.addon_process.errorOccurred.connect(lambda _err: self._addon_install_finished(name, -1) if self.addon_process.state() == QProcess.ProcessState.NotRunning else None)
+        self.addon_process.start(cmd[0], cmd[1:])
+
+    def _addon_install_finished(self, name: str, exit_code: int):
+        if not self.btn_addons.isEnabled():
+            self.btn_addons.setEnabled(True)
+            version = addons.installed_version(name) if exit_code == 0 else None
+            if version:
+                self.output_console.insertPlainText(f"Addon {name} {version} installed successfully.\n")
+                if self.engine_integration.is_running():
+                    self.output_console.insertPlainText("Stop and run the platform again for the API to use it.\n")
+            else:
+                self.output_console.insertPlainText(f"Installing addon {name} failed (exit code {exit_code}). See the output above.\n")
+                self._show_error("Addon installation failed", f"Could not install '{name}'. See the output console for details.")
+
     def open_help(self):
         QDesktopServices.openUrl(QUrl("https://github.com/JCGCosta/PlatformBuilder/wiki")) # Placeholder for actual wiki link
         self.output_console.insertPlainText("Opening help documentation.\n")
@@ -440,6 +487,12 @@ class UserPanel(QWidget):
             self._show_error("Could not save the UI settings", str(e))
             return
         self.output_console.insertPlainText(f"UI settings saved to {path}. They apply the next time the UI is generated (RUN).\n")
+
+    def _poll_engines(self):
+        """Shows what the API and UI processes printed, and keeps the RUN button in step with them."""
+        for line in self.engine_integration.drain_logs():
+            self.output_console.append(line)
+        self._set_run_button(self.engine_integration.is_running())
 
     def _set_run_button(self, running: bool):
         self.btn_run.setText("STOP" if running else "RUN")
