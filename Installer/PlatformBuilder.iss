@@ -74,9 +74,10 @@ begin
     ProgressPage := CreateOutputProgressPage('Setting up dependencies', 'Preparing the runtime environment');
     ProgressPage.Show;
     try
-      if RunStage('python', 'Checking / installing Python...', 5) and
-         RunStage('node',   'Checking / installing Node.js...', 25) and
-         RunStage('venv',   'Creating environment and installing packages...', 45) then
+      if RunStage('vcredist', 'Checking / installing Visual C++ runtime...', 5) and
+         RunStage('python', 'Checking / installing Python...', 20) and
+         RunStage('node',   'Checking / installing Node.js...', 35) and
+         RunStage('venv',   'Creating environment and installing packages...', 50) then
         ProgressPage.SetProgress(100, 100)
       else
         Abort;

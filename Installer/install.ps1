@@ -2,7 +2,7 @@
 # Installs Python 3.12 and Node.js 22 per-user (no admin) if missing, creates a venv, installs requirements.
 param(
     [Parameter(Mandatory=$true)][string]$AppDir,
-    [ValidateSet("python","node","venv","all")][string]$Step = "all"
+    [ValidateSet("vcredist","python","node","venv","all")][string]$Step = "all"
 )
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
@@ -21,6 +21,20 @@ function Find-Python {
     }
     if (Test-Path $defaultPython) { return $defaultPython }
     return $null
+}
+
+function Step-VCRedist {
+    # Qt (PySide6) needs a recent Microsoft Visual C++ runtime; an old/missing one gives "DLL load failed while importing QtWidgets".
+    Write-Host "==> Checking Microsoft Visual C++ Redistributable"
+    $key = "HKLM:\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\X64"
+    $v = (Get-ItemProperty $key -ErrorAction SilentlyContinue).Version
+    if ($v -and ([version]($v.TrimStart("v")) -ge [version]"14.40")) { Write-Host "Already installed ($v)."; return }
+    Write-Host "Downloading the Visual C++ Redistributable (administrator permission will be requested)..."
+    $inst = Join-Path $tmp "vc_redist.x64.exe"
+    Invoke-WebRequest "https://aka.ms/vs/17/release/vc_redist.x64.exe" -OutFile $inst
+    $p = Start-Process $inst -ArgumentList "/install","/quiet","/norestart" -Verb RunAs -Wait -PassThru
+    # 0 = ok, 3010 = ok but restart recommended, 1638 = a newer version is already installed
+    if (@(0,3010,1638) -notcontains $p.ExitCode) { throw "Visual C++ Redistributable installation failed (exit code $($p.ExitCode))." }
 }
 
 function Step-Python {
@@ -61,9 +75,10 @@ function Step-Venv {
 }
 
 switch ($Step) {
+    "vcredist" { Step-VCRedist }
     "python" { Step-Python }
     "node"   { Step-Node }
     "venv"   { Step-Venv }
-    "all"    { Step-Python; Step-Node; Step-Venv }
+    "all"    { Step-VCRedist; Step-Python; Step-Node; Step-Venv }
 }
 Write-Host "Done."
