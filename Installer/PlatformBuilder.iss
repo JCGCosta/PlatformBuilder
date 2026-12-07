@@ -96,7 +96,7 @@ begin
       Sleep(200);
       if LoadStringFromFile(StatusFile, Status) and (LastLine(String(Status)) <> '') then
         ProgressPage.SetText(Caption, LastLine(String(Status)));
-      Application.ProcessMessages;
+      ProgressPage.SetProgress(Percent, 100);  { also lets the wizard process its messages, so the text repaints }
     end;
     Sleep(100);
     LoadStringFromFile(StatusFile, Status);  { the final lines, such as an ERROR message }
