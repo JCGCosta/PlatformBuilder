@@ -11,424 +11,54 @@
   ],
   "active_concepts": [
     {
-      "key": "PlatformBuilder/UI/Graph#7",
-      "x": 2012.1176249999999,
-      "y": 1887.4058749999988,
-      "label": "GraphTotalCost"
+      "key": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
+      "x": 2359.3928516550473,
+      "y": 1879.758112642537
     },
     {
-      "key": "UPB_pkg/Optimization/ADMMOptimization#6",
-      "x": 812.8132324349541,
-      "y": 1970.5089161200406
+      "key": "UPB_pkg/Optimization/ADMMOptimization#8",
+      "x": 3683.5030963576805,
+      "y": 1955.7471058623146
     },
     {
-      "key": "UPB_pkg/Optimization/ADMMOptimization#5",
-      "x": 816.3311087268736,
-      "y": 2547.440627994906
+      "key": "UPB_pkg/Optimization/ADMMOptimization#7",
+      "x": 3687.020972649601,
+      "y": 2532.6788177371805
     },
     {
-      "key": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#3",
-      "x": 258.1092859375001,
-      "y": 2149.1903381406237
+      "key": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#4",
+      "x": 3128.7991498602273,
+      "y": 2134.428527882898
     },
     {
-      "key": "UPB_pkg/Connectors/ERedesAPIConnector#3",
-      "x": -156.8099999999997,
-      "y": 2223.4050703281246
+      "key": "UPB_pkg/Connectors/ERedesAPIConnector#4",
+      "x": 2713.8798639227275,
+      "y": 2208.643260070398
     },
     {
-      "key": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#3",
-      "x": 284.5129361875005,
-      "y": 1969.8041250000008
+      "key": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#4",
+      "x": 3155.2028001102276,
+      "y": 1955.0423147422748
     },
     {
-      "key": "ASE_pkg/MarketMechanisms/TOUFITMechanism#3",
-      "x": 201.35093781249986,
-      "y": 1731.5702479062486
+      "key": "ASE_pkg/MarketMechanisms/TOUFITMechanism#4",
+      "x": 3072.040801735227,
+      "y": 1716.8084376485226
     },
     {
-      "key": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
-      "x": -524.9501425937498,
-      "y": 1731.5702479062486
+      "key": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing#2",
+      "x": 4280.775514261009,
+      "y": 1892.9801894828988
     },
     {
-      "key": "UPB_pkg/Optimization/ADMMOptimization#4",
-      "x": 3353.938110156247,
-      "y": 616.8565032656246
+      "key": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
+      "x": 1423.7735253382816,
+      "y": 1889.4914997406245
     },
     {
-      "key": "PlatformBuilder/UI/Graph#24",
-      "x": 4050.239813734372,
-      "y": 587.5174344687497,
-      "label": "CommunityEnergyGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#23",
-      "x": 4050.239813734372,
-      "y": 684.5174344687497,
-      "label": "CommunityPricesGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#22",
-      "x": 4051.239813734372,
-      "y": 774.5174344687497,
-      "label": "OptimizationConvergenceGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#21",
-      "x": 4051.239813734372,
-      "y": 866.5174344687501,
-      "label": "HouseFlowsGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#20",
-      "x": 4049.239813734372,
-      "y": 957.5174344687492,
-      "label": "DailyCostsGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#15",
-      "x": 4050.239813734372,
-      "y": 1047.5174344687493,
-      "label": "HouseSummaryTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#14",
-      "x": 4052.239813734372,
-      "y": 1136.517434468749,
-      "label": "DailySummaryTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#13",
-      "x": 4052.239813734372,
-      "y": 1224.5174344687498,
-      "label": "P2PTradesTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Text#7",
-      "x": 4053.239813734372,
-      "y": 1311.517434468749,
-      "label": "CommunitySummary"
-    },
-    {
-      "key": "PlatformBuilder/UI/Image#10",
-      "x": 4053.239813734372,
-      "y": 1401.517434468749,
-      "label": "TradeMatrixImage"
-    },
-    {
-      "key": "PlatformBuilder/UI/Image#9",
-      "x": 4051.239813734372,
-      "y": 1493.517434468749,
-      "label": "P2PHeatmapImage"
-    },
-    {
-      "key": "PlatformBuilder/UI/Image#8",
-      "x": 4025.7961453125,
-      "y": 362.4307200781252,
-      "label": "P2PHeatmapImage"
-    },
-    {
-      "key": "PlatformBuilder/UI/Image#7",
-      "x": 4027.7961453125,
-      "y": 270.4307200781252,
-      "label": "TradeMatrixImage"
-    },
-    {
-      "key": "PlatformBuilder/UI/Text#6",
-      "x": 4027.7961453125,
-      "y": 180.4307200781252,
-      "label": "CommunitySummary"
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#12",
-      "x": 4026.7961453125,
-      "y": 93.43072007812538,
-      "label": "P2PTradesTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#11",
-      "x": 4026.7961453125,
-      "y": 5.430720078124921,
-      "label": "DailySummaryTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#10",
-      "x": 4024.7961453125,
-      "y": -83.56927992187497,
-      "label": "HouseSummaryTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#19",
-      "x": 4023.7961453125,
-      "y": -173.56927992187502,
-      "label": "DailyCostsGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#18",
-      "x": 4025.7961453125,
-      "y": -264.5692799218748,
-      "label": "HouseFlowsGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#17",
-      "x": 4025.7961453125,
-      "y": -356.56927992187457,
-      "label": "OptimizationConvergenceGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#16",
-      "x": 4024.7961453125,
-      "y": -446.56927992187457,
-      "label": "CommunityPricesGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#15",
-      "x": 4024.7961453125,
-      "y": -543.5692799218748,
-      "label": "CommunityEnergyGraph"
-    },
-    {
-      "key": "UPB_pkg/Optimization/ADMMOptimization#3",
-      "x": 3330.807502499999,
-      "y": -114.07069867187505
-    },
-    {
-      "key": "PlatformBuilder/UI/Image",
-      "x": 881.1755838437497,
-      "y": 1231.6545737656243,
-      "label": "CommunityTopologyImage"
-    },
-    {
-      "key": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
-      "x": 2788.4068742968734,
-      "y": 933.578081562499
-    },
-    {
-      "key": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload",
-      "x": 2174.736915171874,
-      "y": -647.8264077968745
-    },
-    {
-      "key": "PlatformBuilder/UI/Text#2",
-      "x": 984.2299812500005,
-      "y": -290.6007959374997,
-      "label": "CommunityAggregatedBilling"
-    },
-    {
-      "key": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism",
-      "x": 359.58114534375045,
-      "y": 202.50028375
-    },
-    {
-      "key": "UPB_pkg/Connectors/ERedesAPIConnector",
-      "x": 2512.3500883593747,
-      "y": 1089.5894387499989
-    },
-    {
-      "key": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator",
-      "x": -268.6467921874998,
-      "y": -643.8841581249997
-    },
-    {
-      "key": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
-      "x": 370.2299812500005,
-      "y": -435.6007959374997
-    },
-    {
-      "key": "UPB_pkg/Optimization/ADMMOptimization",
-      "x": 911.763598453125,
-      "y": -82.99648006249976
-    },
-    {
-      "key": "PlatformBuilder/UI/Table",
-      "x": 983.2299812500005,
-      "y": -392.6007959374997,
-      "label": "BillingPerMemberTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#2",
-      "x": 1605.7522412656253,
-      "y": -512.4950613124994,
-      "label": "CommunityEnergyGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#3",
-      "x": 1605.7522412656253,
-      "y": -415.49506131249933,
-      "label": "CommunityPricesGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#4",
-      "x": 1606.7522412656253,
-      "y": -325.49506131249933,
-      "label": "OptimizationConvergenceGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#5",
-      "x": 1606.7522412656253,
-      "y": -233.4950613124995,
-      "label": "HouseFlowsGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#6",
-      "x": 1604.7522412656253,
-      "y": -142.49506131249956,
-      "label": "DailyCostsGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#2",
-      "x": 1605.7522412656253,
-      "y": -52.49506131249959,
-      "label": "HouseSummaryTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#3",
-      "x": 1607.7522412656253,
-      "y": 36.50493868750044,
-      "label": "DailySummaryTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#4",
-      "x": 1607.7522412656253,
-      "y": 124.50493868750056,
-      "label": "P2PTradesTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Text",
-      "x": 1608.7522412656253,
-      "y": 211.50493868750033,
-      "label": "CommunitySummary"
-    },
-    {
-      "key": "PlatformBuilder/UI/Image#2",
-      "x": 1608.7522412656253,
-      "y": 301.50493868750027,
-      "label": "TradeMatrixImage"
-    },
-    {
-      "key": "PlatformBuilder/UI/Image#3",
-      "x": 1606.7522412656253,
-      "y": 393.50493868750027,
-      "label": "P2PHeatmapImage"
-    },
-    {
-      "key": "PlatformBuilder/UI/Image#4",
-      "x": 3351.539866890625,
-      "y": 1197.5040892343745,
-      "label": "CommunityTopologyImage"
-    },
-    {
-      "key": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#2",
-      "x": -274.14798465625006,
-      "y": -6.034071562500031
-    },
-    {
-      "key": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#3",
-      "x": -279.3775133437499,
-      "y": 694.6222047031247
-    },
-    {
-      "key": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#2",
-      "x": 2178.9032412187494,
-      "y": -44.149290265625325
-    },
-    {
-      "key": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#3",
-      "x": 2162.7118158593744,
-      "y": 822.6450896874989
-    },
-    {
-      "key": "UPB_pkg/Connectors/ERedesAPIConnector#2",
-      "x": 90.71220915625,
-      "y": 1142.2803540781247
-    },
-    {
-      "key": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#2",
-      "x": 366.76899509375005,
-      "y": 986.2689968906243
-    },
-    {
-      "key": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#2",
-      "x": 2780.299040281248,
-      "y": 44.35042598437417
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#6",
-      "x": 3424.5756445468733,
-      "y": -571.7713243593746,
-      "label": "BillingPerMemberTable"
-    },
-    {
-      "key": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
-      "x": 2807.5529301718734,
-      "y": -618.7940387343747
-    },
-    {
-      "key": "PlatformBuilder/UI/Text#4",
-      "x": 3425.5756445468733,
-      "y": -469.77132435937557,
-      "label": "CommunityAggregatedBilling"
-    },
-    {
-      "key": "PlatformBuilder/UI/Image#5",
-      "x": 1613.273766765624,
-      "y": 1535.1525282499988,
-      "label": "P2PHeatmapImage"
-    },
-    {
-      "key": "PlatformBuilder/UI/Image#6",
-      "x": 1615.273766765624,
-      "y": 1443.1525282499988,
-      "label": "TradeMatrixImage"
-    },
-    {
-      "key": "PlatformBuilder/UI/Text#5",
-      "x": 1615.273766765624,
-      "y": 1353.1525282499988,
-      "label": "CommunitySummary"
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#7",
-      "x": 1614.273766765624,
-      "y": 1266.1525282499997,
-      "label": "P2PTradesTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#8",
-      "x": 1614.273766765624,
-      "y": 1178.1525282499988,
-      "label": "DailySummaryTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Table#9",
-      "x": 1612.273766765624,
-      "y": 1089.152528249999,
-      "label": "HouseSummaryTable"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph",
-      "x": 1611.273766765624,
-      "y": 999.152528249999,
-      "label": "DailyCostsGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#11",
-      "x": 1613.273766765624,
-      "y": 908.1525282499999,
-      "label": "HouseFlowsGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#12",
-      "x": 1613.273766765624,
-      "y": 816.1525282499997,
-      "label": "OptimizationConvergenceGraph"
-    },
-    {
-      "key": "PlatformBuilder/UI/Graph#13",
-      "x": 1612.273766765624,
-      "y": 726.1525282499997,
-      "label": "CommunityPricesGraph"
+      "key": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "x": 915.9720631874995,
+      "y": 658.4915970468744
     },
     {
       "key": "PlatformBuilder/UI/Graph#14",
@@ -437,571 +67,581 @@
       "label": "CommunityEnergyGraph"
     },
     {
-      "key": "UPB_pkg/Optimization/ADMMOptimization#2",
-      "x": 915.9720631874995,
-      "y": 658.4915970468744
+      "key": "PlatformBuilder/UI/Graph#13",
+      "x": 1612.273766765624,
+      "y": 726.1525282499997,
+      "label": "CommunityPricesGraph"
     },
     {
-      "key": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
-      "x": 1423.7735253382816,
-      "y": 1889.4914997406245
+      "key": "PlatformBuilder/UI/Graph#12",
+      "x": 1613.273766765624,
+      "y": 816.1525282499997,
+      "label": "OptimizationConvergenceGraph"
     },
     {
-      "key": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing#2",
-      "x": 4280.775514261009,
-      "y": 1892.9801894828988
+      "key": "PlatformBuilder/UI/Graph#11",
+      "x": 1613.273766765624,
+      "y": 908.1525282499999,
+      "label": "HouseFlowsGraph"
     },
     {
-      "key": "ASE_pkg/MarketMechanisms/TOUFITMechanism#4",
-      "x": 3072.040801735227,
-      "y": 1716.8084376485226
+      "key": "PlatformBuilder/UI/Graph",
+      "x": 1611.273766765624,
+      "y": 999.152528249999,
+      "label": "DailyCostsGraph"
     },
     {
-      "key": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#4",
-      "x": 3155.2028001102276,
-      "y": 1955.0423147422748
+      "key": "PlatformBuilder/UI/Table#9",
+      "x": 1612.273766765624,
+      "y": 1089.152528249999,
+      "label": "HouseSummaryTable"
     },
     {
-      "key": "UPB_pkg/Connectors/ERedesAPIConnector#4",
-      "x": 2713.8798639227275,
-      "y": 2208.643260070398
+      "key": "PlatformBuilder/UI/Table#8",
+      "x": 1614.273766765624,
+      "y": 1178.1525282499988,
+      "label": "DailySummaryTable"
     },
     {
-      "key": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#4",
-      "x": 3128.7991498602273,
-      "y": 2134.428527882898
+      "key": "PlatformBuilder/UI/Table#7",
+      "x": 1614.273766765624,
+      "y": 1266.1525282499997,
+      "label": "P2PTradesTable"
     },
     {
-      "key": "UPB_pkg/Optimization/ADMMOptimization#7",
-      "x": 3687.020972649601,
-      "y": 2532.6788177371805
+      "key": "PlatformBuilder/UI/Text#5",
+      "x": 1615.273766765624,
+      "y": 1353.1525282499988,
+      "label": "CommunitySummary"
     },
     {
-      "key": "UPB_pkg/Optimization/ADMMOptimization#8",
-      "x": 3683.5030963576805,
-      "y": 1955.7471058623146
+      "key": "PlatformBuilder/UI/Image#6",
+      "x": 1615.273766765624,
+      "y": 1443.1525282499988,
+      "label": "TradeMatrixImage"
     },
     {
-      "key": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
-      "x": 2359.3928516550473,
-      "y": 1879.758112642537
+      "key": "PlatformBuilder/UI/Image#5",
+      "x": 1613.273766765624,
+      "y": 1535.1525282499988,
+      "label": "P2PHeatmapImage"
+    },
+    {
+      "key": "PlatformBuilder/UI/Text#4",
+      "x": 3425.5756445468733,
+      "y": -469.77132435937557,
+      "label": "CommunityAggregatedBilling"
+    },
+    {
+      "key": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
+      "x": 2807.5529301718734,
+      "y": -618.7940387343747
+    },
+    {
+      "key": "PlatformBuilder/UI/Table#6",
+      "x": 3424.5756445468733,
+      "y": -571.7713243593746,
+      "label": "BillingPerMemberTable"
+    },
+    {
+      "key": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#2",
+      "x": 2780.299040281248,
+      "y": 44.35042598437417
+    },
+    {
+      "key": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#2",
+      "x": 366.76899509375005,
+      "y": 986.2689968906243
+    },
+    {
+      "key": "UPB_pkg/Connectors/ERedesAPIConnector#2",
+      "x": 90.71220915625,
+      "y": 1142.2803540781247
+    },
+    {
+      "key": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#3",
+      "x": 2162.7118158593744,
+      "y": 822.6450896874989
+    },
+    {
+      "key": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#2",
+      "x": 2178.9032412187494,
+      "y": -44.149290265625325
+    },
+    {
+      "key": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#3",
+      "x": -279.3775133437499,
+      "y": 694.6222047031247
+    },
+    {
+      "key": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#2",
+      "x": -274.14798465625006,
+      "y": -6.034071562500031
+    },
+    {
+      "key": "PlatformBuilder/UI/Image#4",
+      "x": 3351.539866890625,
+      "y": 1197.5040892343745,
+      "label": "CommunityTopologyImage"
+    },
+    {
+      "key": "PlatformBuilder/UI/Image#3",
+      "x": 1606.7522412656253,
+      "y": 393.50493868750027,
+      "label": "P2PHeatmapImage"
+    },
+    {
+      "key": "PlatformBuilder/UI/Image#2",
+      "x": 1608.7522412656253,
+      "y": 301.50493868750027,
+      "label": "TradeMatrixImage"
+    },
+    {
+      "key": "PlatformBuilder/UI/Text",
+      "x": 1608.7522412656253,
+      "y": 211.50493868750033,
+      "label": "CommunitySummary"
+    },
+    {
+      "key": "PlatformBuilder/UI/Table#4",
+      "x": 1607.7522412656253,
+      "y": 124.50493868750056,
+      "label": "P2PTradesTable"
+    },
+    {
+      "key": "PlatformBuilder/UI/Table#3",
+      "x": 1607.7522412656253,
+      "y": 36.50493868750044,
+      "label": "DailySummaryTable"
+    },
+    {
+      "key": "PlatformBuilder/UI/Table#2",
+      "x": 1605.7522412656253,
+      "y": -52.49506131249959,
+      "label": "HouseSummaryTable"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#6",
+      "x": 1604.7522412656253,
+      "y": -142.49506131249956,
+      "label": "DailyCostsGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#5",
+      "x": 1606.7522412656253,
+      "y": -233.4950613124995,
+      "label": "HouseFlowsGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#4",
+      "x": 1606.7522412656253,
+      "y": -325.49506131249933,
+      "label": "OptimizationConvergenceGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#3",
+      "x": 1605.7522412656253,
+      "y": -415.49506131249933,
+      "label": "CommunityPricesGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#2",
+      "x": 1605.7522412656253,
+      "y": -512.4950613124994,
+      "label": "CommunityEnergyGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Table",
+      "x": 983.2299812500005,
+      "y": -392.6007959374997,
+      "label": "BillingPerMemberTable"
+    },
+    {
+      "key": "UPB_pkg/Optimization/ADMMOptimization",
+      "x": 911.763598453125,
+      "y": -82.99648006249976
+    },
+    {
+      "key": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
+      "x": 370.2299812500005,
+      "y": -435.6007959374997
+    },
+    {
+      "key": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator",
+      "x": -268.6467921874998,
+      "y": -643.8841581249997
+    },
+    {
+      "key": "UPB_pkg/Connectors/ERedesAPIConnector",
+      "x": 2512.3500883593747,
+      "y": 1089.5894387499989
+    },
+    {
+      "key": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism",
+      "x": 359.58114534375045,
+      "y": 202.50028375
+    },
+    {
+      "key": "PlatformBuilder/UI/Text#2",
+      "x": 984.2299812500005,
+      "y": -290.6007959374997,
+      "label": "CommunityAggregatedBilling"
+    },
+    {
+      "key": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload",
+      "x": 2174.736915171874,
+      "y": -647.8264077968745
+    },
+    {
+      "key": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
+      "x": 2788.4068742968734,
+      "y": 933.578081562499
+    },
+    {
+      "key": "PlatformBuilder/UI/Image",
+      "x": 881.1755838437497,
+      "y": 1231.6545737656243,
+      "label": "CommunityTopologyImage"
+    },
+    {
+      "key": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "x": 3330.807502499999,
+      "y": -114.07069867187505
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#15",
+      "x": 4024.7961453125,
+      "y": -543.5692799218748,
+      "label": "CommunityEnergyGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#16",
+      "x": 4024.7961453125,
+      "y": -446.56927992187457,
+      "label": "CommunityPricesGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#17",
+      "x": 4025.7961453125,
+      "y": -356.56927992187457,
+      "label": "OptimizationConvergenceGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#18",
+      "x": 4025.7961453125,
+      "y": -264.5692799218748,
+      "label": "HouseFlowsGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#19",
+      "x": 4023.7961453125,
+      "y": -173.56927992187502,
+      "label": "DailyCostsGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Table#10",
+      "x": 4024.7961453125,
+      "y": -83.56927992187497,
+      "label": "HouseSummaryTable"
+    },
+    {
+      "key": "PlatformBuilder/UI/Table#11",
+      "x": 4026.7961453125,
+      "y": 5.430720078124921,
+      "label": "DailySummaryTable"
+    },
+    {
+      "key": "PlatformBuilder/UI/Table#12",
+      "x": 4026.7961453125,
+      "y": 93.43072007812538,
+      "label": "P2PTradesTable"
+    },
+    {
+      "key": "PlatformBuilder/UI/Text#6",
+      "x": 4027.7961453125,
+      "y": 180.4307200781252,
+      "label": "CommunitySummary"
+    },
+    {
+      "key": "PlatformBuilder/UI/Image#7",
+      "x": 4027.7961453125,
+      "y": 270.4307200781252,
+      "label": "TradeMatrixImage"
+    },
+    {
+      "key": "PlatformBuilder/UI/Image#8",
+      "x": 4025.7961453125,
+      "y": 362.4307200781252,
+      "label": "P2PHeatmapImage"
+    },
+    {
+      "key": "PlatformBuilder/UI/Image#9",
+      "x": 4051.239813734372,
+      "y": 1493.517434468749,
+      "label": "P2PHeatmapImage"
+    },
+    {
+      "key": "PlatformBuilder/UI/Image#10",
+      "x": 4053.239813734372,
+      "y": 1401.517434468749,
+      "label": "TradeMatrixImage"
+    },
+    {
+      "key": "PlatformBuilder/UI/Text#7",
+      "x": 4053.239813734372,
+      "y": 1311.517434468749,
+      "label": "CommunitySummary"
+    },
+    {
+      "key": "PlatformBuilder/UI/Table#13",
+      "x": 4052.239813734372,
+      "y": 1224.5174344687498,
+      "label": "P2PTradesTable"
+    },
+    {
+      "key": "PlatformBuilder/UI/Table#14",
+      "x": 4052.239813734372,
+      "y": 1136.517434468749,
+      "label": "DailySummaryTable"
+    },
+    {
+      "key": "PlatformBuilder/UI/Table#15",
+      "x": 4050.239813734372,
+      "y": 1047.5174344687493,
+      "label": "HouseSummaryTable"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#20",
+      "x": 4049.239813734372,
+      "y": 957.5174344687492,
+      "label": "DailyCostsGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#21",
+      "x": 4051.239813734372,
+      "y": 866.5174344687501,
+      "label": "HouseFlowsGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#22",
+      "x": 4051.239813734372,
+      "y": 774.5174344687497,
+      "label": "OptimizationConvergenceGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#23",
+      "x": 4050.239813734372,
+      "y": 684.5174344687497,
+      "label": "CommunityPricesGraph"
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#24",
+      "x": 4050.239813734372,
+      "y": 587.5174344687497,
+      "label": "CommunityEnergyGraph"
+    },
+    {
+      "key": "UPB_pkg/Optimization/ADMMOptimization#4",
+      "x": 3353.938110156247,
+      "y": 616.8565032656246
+    },
+    {
+      "key": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
+      "x": -524.9501425937498,
+      "y": 1731.5702479062486
+    },
+    {
+      "key": "ASE_pkg/MarketMechanisms/TOUFITMechanism#3",
+      "x": 201.35093781249986,
+      "y": 1731.5702479062486
+    },
+    {
+      "key": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#3",
+      "x": 284.5129361875005,
+      "y": 1969.8041250000008
+    },
+    {
+      "key": "UPB_pkg/Connectors/ERedesAPIConnector#3",
+      "x": -156.8099999999997,
+      "y": 2223.4050703281246
+    },
+    {
+      "key": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#3",
+      "x": 258.1092859375001,
+      "y": 2149.1903381406237
+    },
+    {
+      "key": "UPB_pkg/Optimization/ADMMOptimization#5",
+      "x": 816.3311087268736,
+      "y": 2547.440627994906
+    },
+    {
+      "key": "UPB_pkg/Optimization/ADMMOptimization#6",
+      "x": 812.8132324349541,
+      "y": 1970.5089161200406
+    },
+    {
+      "key": "PlatformBuilder/UI/Graph#7",
+      "x": 2012.1176249999999,
+      "y": 1887.4058749999988,
+      "label": "GraphTotalCost"
     }
   ],
   "connections": [
     {
-      "src": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
-      "out": "graph_total_cost",
-      "dst": "PlatformBuilder/UI/Graph#7",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#3",
-      "out": "community_data",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#5",
-      "in": "CommunityData"
-    },
-    {
-      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#3",
-      "out": "gamma_overtime",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#5",
-      "in": "GammaOvertime"
-    },
-    {
-      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#3",
-      "out": "community_data",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#6",
-      "in": "CommunityData"
-    },
-    {
-      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#3",
-      "out": "gamma_overtime",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#6",
-      "in": "GammaOvertime"
-    },
-    {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
       "out": "generation_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#3",
+      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#4",
       "in": "GenerationPerMember"
     },
     {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
       "out": "consumption_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#3",
+      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#4",
       "in": "ConsumptionPerMember"
     },
     {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
       "out": "generation_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#3",
+      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#4",
       "in": "GenerationPerMember"
     },
     {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
       "out": "consumption_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#3",
+      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#4",
       "in": "ConsumptionPerMember"
     },
     {
-      "src": "UPB_pkg/Connectors/ERedesAPIConnector#3",
-      "out": "community_topology",
-      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#3",
-      "in": "CommunityTopology"
-    },
-    {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
       "out": "deficit_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#3",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#4",
       "in": "DeficitPerMember"
     },
     {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
       "out": "surplus_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#3",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#4",
       "in": "SurplusPerMember"
     },
     {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
       "out": "generation_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#3",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#4",
       "in": "GenerationPerMember"
     },
     {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
       "out": "consumption_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#3",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#4",
       "in": "ConsumptionPerMember"
     },
     {
-      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
+      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#4",
       "out": "community_data",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#4",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#7",
       "in": "CommunityData"
     },
     {
-      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
+      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#4",
       "out": "gamma_overtime",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#4",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#7",
       "in": "GammaOvertime"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
-      "out": "graph_community_energy",
-      "dst": "PlatformBuilder/UI/Graph#24",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
-      "out": "graph_prices",
-      "dst": "PlatformBuilder/UI/Graph#23",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
-      "out": "graph_admm_convergence",
-      "dst": "PlatformBuilder/UI/Graph#22",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
-      "out": "graph_house_flows",
-      "dst": "PlatformBuilder/UI/Graph#21",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
-      "out": "graph_daily_costs",
-      "dst": "PlatformBuilder/UI/Graph#20",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
-      "out": "table_house_summary",
-      "dst": "PlatformBuilder/UI/Table#15",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
-      "out": "table_daily_summary",
-      "dst": "PlatformBuilder/UI/Table#14",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
-      "out": "table_p2p_trades",
-      "dst": "PlatformBuilder/UI/Table#13",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
-      "out": "text_summary",
-      "dst": "PlatformBuilder/UI/Text#7",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
-      "out": "image_trade_matrix",
-      "dst": "PlatformBuilder/UI/Image#10",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
-      "out": "image_p2p_heatmap",
-      "dst": "PlatformBuilder/UI/Image#9",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#2",
+      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#4",
       "out": "community_data",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#8",
       "in": "CommunityData"
     },
     {
-      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#2",
+      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#4",
       "out": "gamma_overtime",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#8",
       "in": "GammaOvertime"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
-      "out": "image_p2p_heatmap",
-      "dst": "PlatformBuilder/UI/Image#8",
-      "in": "Data"
+      "src": "UPB_pkg/Connectors/ERedesAPIConnector#4",
+      "out": "community_topology",
+      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#4",
+      "in": "CommunityTopology"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
-      "out": "image_trade_matrix",
-      "dst": "PlatformBuilder/UI/Image#7",
-      "in": "Data"
+      "src": "ASE_pkg/MarketMechanisms/TOUFITMechanism#4",
+      "out": "billing_per_member_to_table",
+      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing#2",
+      "in": "TOUFITBillingPerMember"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
-      "out": "text_summary",
-      "dst": "PlatformBuilder/UI/Text#6",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
-      "out": "table_p2p_trades",
-      "dst": "PlatformBuilder/UI/Table#12",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
-      "out": "table_daily_summary",
-      "dst": "PlatformBuilder/UI/Table#11",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "src": "UPB_pkg/Optimization/ADMMOptimization#8",
       "out": "table_house_summary",
-      "dst": "PlatformBuilder/UI/Table#10",
-      "in": "Data"
+      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing#2",
+      "in": "SDMHouseSummary"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
-      "out": "graph_daily_costs",
-      "dst": "PlatformBuilder/UI/Graph#19",
-      "in": "Data"
+      "src": "UPB_pkg/Optimization/ADMMOptimization#8",
+      "out": "table_daily_summary",
+      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing#2",
+      "in": "SDMDailySummary"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
-      "out": "graph_house_flows",
-      "dst": "PlatformBuilder/UI/Graph#18",
-      "in": "Data"
+      "src": "UPB_pkg/Optimization/ADMMOptimization#7",
+      "out": "table_house_summary",
+      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing#2",
+      "in": "DBMHouseSummary"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
-      "out": "graph_admm_convergence",
-      "dst": "PlatformBuilder/UI/Graph#17",
-      "in": "Data"
+      "src": "UPB_pkg/Optimization/ADMMOptimization#7",
+      "out": "table_daily_summary",
+      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing#2",
+      "in": "DBMDailySummary"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
-      "out": "graph_prices",
-      "dst": "PlatformBuilder/UI/Graph#16",
-      "in": "Data"
+      "src": "UPB_pkg/Optimization/ADMMOptimization#5",
+      "out": "table_daily_summary",
+      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
+      "in": "DBMDailySummary"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
-      "out": "graph_community_energy",
-      "dst": "PlatformBuilder/UI/Graph#15",
-      "in": "Data"
+      "src": "UPB_pkg/Optimization/ADMMOptimization#5",
+      "out": "table_house_summary",
+      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
+      "in": "DBMHouseSummary"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#6",
+      "out": "table_daily_summary",
+      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
+      "in": "SDMDailySummary"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#6",
+      "out": "table_house_summary",
+      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
+      "in": "SDMHouseSummary"
+    },
+    {
+      "src": "ASE_pkg/MarketMechanisms/TOUFITMechanism#3",
+      "out": "billing_per_member_to_table",
+      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
+      "in": "TOUFITBillingPerMember"
     },
     {
       "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#2",
-      "out": "community_topology_to_image",
-      "dst": "PlatformBuilder/UI/Image",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
-      "out": "community_topology_to_image",
-      "dst": "PlatformBuilder/UI/Image#4",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Connectors/ERedesAPIConnector",
-      "out": "community_topology",
-      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
-      "in": "CommunityTopology"
-    },
-    {
-      "src": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
-      "out": "community_aggregated_billing_to_text",
-      "dst": "PlatformBuilder/UI/Text#2",
-      "in": "Data"
-    },
-    {
-      "src": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
-      "out": "billing_per_member_to_table",
-      "dst": "PlatformBuilder/UI/Table",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization",
-      "out": "graph_community_energy",
-      "dst": "PlatformBuilder/UI/Graph#2",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization",
-      "out": "graph_prices",
-      "dst": "PlatformBuilder/UI/Graph#3",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization",
-      "out": "graph_admm_convergence",
-      "dst": "PlatformBuilder/UI/Graph#4",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization",
-      "out": "graph_house_flows",
-      "dst": "PlatformBuilder/UI/Graph#5",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization",
-      "out": "graph_daily_costs",
-      "dst": "PlatformBuilder/UI/Graph#6",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization",
-      "out": "table_house_summary",
-      "dst": "PlatformBuilder/UI/Table#2",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization",
-      "out": "table_daily_summary",
-      "dst": "PlatformBuilder/UI/Table#3",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization",
-      "out": "table_p2p_trades",
-      "dst": "PlatformBuilder/UI/Table#4",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization",
-      "out": "text_summary",
-      "dst": "PlatformBuilder/UI/Text",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization",
-      "out": "image_trade_matrix",
-      "dst": "PlatformBuilder/UI/Image#2",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization",
-      "out": "image_p2p_heatmap",
-      "dst": "PlatformBuilder/UI/Image#3",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#3",
-      "out": "consumption_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
-      "in": "ConsumptionPerMember"
-    },
-    {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#3",
-      "out": "generation_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
-      "in": "GenerationPerMember"
-    },
-    {
-      "src": "UPB_pkg/Connectors/ERedesAPIConnector#2",
-      "out": "community_topology",
-      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#2",
-      "in": "CommunityTopology"
-    },
-    {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#3",
-      "out": "consumption_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#2",
-      "in": "ConsumptionPerMember"
-    },
-    {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#3",
-      "out": "generation_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#2",
-      "in": "GenerationPerMember"
-    },
-    {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#2",
-      "out": "consumption_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism",
-      "in": "ConsumptionPerMember"
-    },
-    {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#2",
-      "out": "generation_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism",
-      "in": "GenerationPerMember"
-    },
-    {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#2",
-      "out": "consumption_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#2",
-      "in": "ConsumptionPerMember"
-    },
-    {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#2",
-      "out": "generation_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#2",
-      "in": "GenerationPerMember"
-    },
-    {
-      "src": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
-      "out": "billing_per_member_to_table",
-      "dst": "PlatformBuilder/UI/Table#6",
-      "in": "Data"
-    },
-    {
-      "src": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
-      "out": "community_aggregated_billing_to_text",
-      "dst": "PlatformBuilder/UI/Text#4",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload",
-      "out": "consumption_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
-      "in": "ConsumptionPerMember"
-    },
-    {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload",
-      "out": "generation_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
-      "in": "GenerationPerMember"
-    },
-    {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload",
-      "out": "surplus_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
-      "in": "SurplusPerMember"
-    },
-    {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload",
-      "out": "deficit_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
-      "in": "DeficitPerMember"
-    },
-    {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator",
-      "out": "consumption_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
-      "in": "ConsumptionPerMember"
-    },
-    {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator",
-      "out": "generation_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
-      "in": "GenerationPerMember"
-    },
-    {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator",
-      "out": "surplus_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
-      "in": "SurplusPerMember"
-    },
-    {
-      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator",
-      "out": "deficit_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
-      "in": "DeficitPerMember"
-    },
-    {
-      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism",
-      "out": "gamma_overtime",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization",
-      "in": "GammaOvertime"
-    },
-    {
-      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism",
       "out": "community_data",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#2",
       "in": "CommunityData"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
-      "out": "image_p2p_heatmap",
-      "dst": "PlatformBuilder/UI/Image#5",
-      "in": "Data"
+      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#2",
+      "out": "gamma_overtime",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "in": "GammaOvertime"
     },
     {
       "src": "UPB_pkg/Optimization/ADMMOptimization#2",
-      "out": "image_trade_matrix",
-      "dst": "PlatformBuilder/UI/Image#6",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
-      "out": "text_summary",
-      "dst": "PlatformBuilder/UI/Text#5",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
-      "out": "table_p2p_trades",
-      "dst": "PlatformBuilder/UI/Table#7",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
-      "out": "table_daily_summary",
-      "dst": "PlatformBuilder/UI/Table#8",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
-      "out": "table_house_summary",
-      "dst": "PlatformBuilder/UI/Table#9",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
-      "out": "graph_daily_costs",
-      "dst": "PlatformBuilder/UI/Graph",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
-      "out": "graph_house_flows",
-      "dst": "PlatformBuilder/UI/Graph#11",
-      "in": "Data"
-    },
-    {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
-      "out": "graph_admm_convergence",
-      "dst": "PlatformBuilder/UI/Graph#12",
+      "out": "graph_community_energy",
+      "dst": "PlatformBuilder/UI/Graph#14",
       "in": "Data"
     },
     {
@@ -1012,159 +652,519 @@
     },
     {
       "src": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "out": "graph_admm_convergence",
+      "dst": "PlatformBuilder/UI/Graph#12",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "out": "graph_house_flows",
+      "dst": "PlatformBuilder/UI/Graph#11",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "out": "graph_daily_costs",
+      "dst": "PlatformBuilder/UI/Graph",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "out": "table_house_summary",
+      "dst": "PlatformBuilder/UI/Table#9",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "out": "table_daily_summary",
+      "dst": "PlatformBuilder/UI/Table#8",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "out": "table_p2p_trades",
+      "dst": "PlatformBuilder/UI/Table#7",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "out": "text_summary",
+      "dst": "PlatformBuilder/UI/Text#5",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "out": "image_trade_matrix",
+      "dst": "PlatformBuilder/UI/Image#6",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "out": "image_p2p_heatmap",
+      "dst": "PlatformBuilder/UI/Image#5",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism",
+      "out": "community_data",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization",
+      "in": "CommunityData"
+    },
+    {
+      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism",
+      "out": "gamma_overtime",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization",
+      "in": "GammaOvertime"
+    },
+    {
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator",
+      "out": "deficit_per_member",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
+      "in": "DeficitPerMember"
+    },
+    {
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator",
+      "out": "surplus_per_member",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
+      "in": "SurplusPerMember"
+    },
+    {
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator",
+      "out": "generation_per_member",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
+      "in": "GenerationPerMember"
+    },
+    {
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator",
+      "out": "consumption_per_member",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
+      "in": "ConsumptionPerMember"
+    },
+    {
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload",
+      "out": "deficit_per_member",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
+      "in": "DeficitPerMember"
+    },
+    {
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload",
+      "out": "surplus_per_member",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
+      "in": "SurplusPerMember"
+    },
+    {
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload",
+      "out": "generation_per_member",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
+      "in": "GenerationPerMember"
+    },
+    {
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload",
+      "out": "consumption_per_member",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
+      "in": "ConsumptionPerMember"
+    },
+    {
+      "src": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
+      "out": "community_aggregated_billing_to_text",
+      "dst": "PlatformBuilder/UI/Text#4",
+      "in": "Data"
+    },
+    {
+      "src": "ASE_pkg/MarketMechanisms/TOUFITMechanism#2",
+      "out": "billing_per_member_to_table",
+      "dst": "PlatformBuilder/UI/Table#6",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#2",
+      "out": "generation_per_member",
+      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#2",
+      "in": "GenerationPerMember"
+    },
+    {
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#2",
+      "out": "consumption_per_member",
+      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#2",
+      "in": "ConsumptionPerMember"
+    },
+    {
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#2",
+      "out": "generation_per_member",
+      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism",
+      "in": "GenerationPerMember"
+    },
+    {
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#2",
+      "out": "consumption_per_member",
+      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism",
+      "in": "ConsumptionPerMember"
+    },
+    {
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#3",
+      "out": "generation_per_member",
+      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#2",
+      "in": "GenerationPerMember"
+    },
+    {
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#3",
+      "out": "consumption_per_member",
+      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#2",
+      "in": "ConsumptionPerMember"
+    },
+    {
+      "src": "UPB_pkg/Connectors/ERedesAPIConnector#2",
+      "out": "community_topology",
+      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#2",
+      "in": "CommunityTopology"
+    },
+    {
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#3",
+      "out": "generation_per_member",
+      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
+      "in": "GenerationPerMember"
+    },
+    {
+      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#3",
+      "out": "consumption_per_member",
+      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
+      "in": "ConsumptionPerMember"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization",
+      "out": "image_p2p_heatmap",
+      "dst": "PlatformBuilder/UI/Image#3",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization",
+      "out": "image_trade_matrix",
+      "dst": "PlatformBuilder/UI/Image#2",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization",
+      "out": "text_summary",
+      "dst": "PlatformBuilder/UI/Text",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization",
+      "out": "table_p2p_trades",
+      "dst": "PlatformBuilder/UI/Table#4",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization",
+      "out": "table_daily_summary",
+      "dst": "PlatformBuilder/UI/Table#3",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization",
+      "out": "table_house_summary",
+      "dst": "PlatformBuilder/UI/Table#2",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization",
+      "out": "graph_daily_costs",
+      "dst": "PlatformBuilder/UI/Graph#6",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization",
+      "out": "graph_house_flows",
+      "dst": "PlatformBuilder/UI/Graph#5",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization",
+      "out": "graph_admm_convergence",
+      "dst": "PlatformBuilder/UI/Graph#4",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization",
+      "out": "graph_prices",
+      "dst": "PlatformBuilder/UI/Graph#3",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization",
       "out": "graph_community_energy",
-      "dst": "PlatformBuilder/UI/Graph#14",
+      "dst": "PlatformBuilder/UI/Graph#2",
+      "in": "Data"
+    },
+    {
+      "src": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
+      "out": "billing_per_member_to_table",
+      "dst": "PlatformBuilder/UI/Table",
+      "in": "Data"
+    },
+    {
+      "src": "ASE_pkg/MarketMechanisms/TOUFITMechanism",
+      "out": "community_aggregated_billing_to_text",
+      "dst": "PlatformBuilder/UI/Text#2",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Connectors/ERedesAPIConnector",
+      "out": "community_topology",
+      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
+      "in": "CommunityTopology"
+    },
+    {
+      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
+      "out": "community_topology_to_image",
+      "dst": "PlatformBuilder/UI/Image#4",
       "in": "Data"
     },
     {
       "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#2",
+      "out": "community_topology_to_image",
+      "dst": "PlatformBuilder/UI/Image",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "out": "graph_community_energy",
+      "dst": "PlatformBuilder/UI/Graph#15",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "out": "graph_prices",
+      "dst": "PlatformBuilder/UI/Graph#16",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "out": "graph_admm_convergence",
+      "dst": "PlatformBuilder/UI/Graph#17",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "out": "graph_house_flows",
+      "dst": "PlatformBuilder/UI/Graph#18",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "out": "graph_daily_costs",
+      "dst": "PlatformBuilder/UI/Graph#19",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "out": "table_house_summary",
+      "dst": "PlatformBuilder/UI/Table#10",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "out": "table_daily_summary",
+      "dst": "PlatformBuilder/UI/Table#11",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "out": "table_p2p_trades",
+      "dst": "PlatformBuilder/UI/Table#12",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "out": "text_summary",
+      "dst": "PlatformBuilder/UI/Text#6",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "out": "image_trade_matrix",
+      "dst": "PlatformBuilder/UI/Image#7",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#3",
+      "out": "image_p2p_heatmap",
+      "dst": "PlatformBuilder/UI/Image#8",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#2",
       "out": "gamma_overtime",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#3",
       "in": "GammaOvertime"
     },
     {
-      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#2",
+      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#2",
       "out": "community_data",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#2",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#3",
       "in": "CommunityData"
     },
     {
-      "src": "ASE_pkg/MarketMechanisms/TOUFITMechanism#3",
-      "out": "billing_per_member_to_table",
-      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
-      "in": "TOUFITBillingPerMember"
+      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
+      "out": "image_p2p_heatmap",
+      "dst": "PlatformBuilder/UI/Image#9",
+      "in": "Data"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#6",
-      "out": "table_house_summary",
-      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
-      "in": "SDMHouseSummary"
+      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
+      "out": "image_trade_matrix",
+      "dst": "PlatformBuilder/UI/Image#10",
+      "in": "Data"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#6",
+      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
+      "out": "text_summary",
+      "dst": "PlatformBuilder/UI/Text#7",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
+      "out": "table_p2p_trades",
+      "dst": "PlatformBuilder/UI/Table#13",
+      "in": "Data"
+    },
+    {
+      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
       "out": "table_daily_summary",
-      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
-      "in": "SDMDailySummary"
+      "dst": "PlatformBuilder/UI/Table#14",
+      "in": "Data"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#5",
+      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
       "out": "table_house_summary",
-      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
-      "in": "DBMHouseSummary"
+      "dst": "PlatformBuilder/UI/Table#15",
+      "in": "Data"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#5",
-      "out": "table_daily_summary",
-      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
-      "in": "DBMDailySummary"
+      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
+      "out": "graph_daily_costs",
+      "dst": "PlatformBuilder/UI/Graph#20",
+      "in": "Data"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#7",
-      "out": "table_daily_summary",
-      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing#2",
-      "in": "DBMDailySummary"
+      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
+      "out": "graph_house_flows",
+      "dst": "PlatformBuilder/UI/Graph#21",
+      "in": "Data"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#7",
-      "out": "table_house_summary",
-      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing#2",
-      "in": "DBMHouseSummary"
+      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
+      "out": "graph_admm_convergence",
+      "dst": "PlatformBuilder/UI/Graph#22",
+      "in": "Data"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#8",
-      "out": "table_daily_summary",
-      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing#2",
-      "in": "SDMDailySummary"
+      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
+      "out": "graph_prices",
+      "dst": "PlatformBuilder/UI/Graph#23",
+      "in": "Data"
     },
     {
-      "src": "UPB_pkg/Optimization/ADMMOptimization#8",
-      "out": "table_house_summary",
-      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing#2",
-      "in": "SDMHouseSummary"
+      "src": "UPB_pkg/Optimization/ADMMOptimization#4",
+      "out": "graph_community_energy",
+      "dst": "PlatformBuilder/UI/Graph#24",
+      "in": "Data"
     },
     {
-      "src": "ASE_pkg/MarketMechanisms/TOUFITMechanism#4",
-      "out": "billing_per_member_to_table",
-      "dst": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing#2",
-      "in": "TOUFITBillingPerMember"
-    },
-    {
-      "src": "UPB_pkg/Connectors/ERedesAPIConnector#4",
-      "out": "community_topology",
-      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#4",
-      "in": "CommunityTopology"
-    },
-    {
-      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#4",
+      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
       "out": "gamma_overtime",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#8",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#4",
       "in": "GammaOvertime"
     },
     {
-      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#4",
+      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism",
       "out": "community_data",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#8",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#4",
       "in": "CommunityData"
     },
     {
-      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#4",
-      "out": "gamma_overtime",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#7",
-      "in": "GammaOvertime"
-    },
-    {
-      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#4",
-      "out": "community_data",
-      "dst": "UPB_pkg/Optimization/ADMMOptimization#7",
-      "in": "CommunityData"
-    },
-    {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
       "out": "consumption_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#4",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#3",
       "in": "ConsumptionPerMember"
     },
     {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
       "out": "generation_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#4",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#3",
       "in": "GenerationPerMember"
     },
     {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
       "out": "surplus_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#4",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#3",
       "in": "SurplusPerMember"
     },
     {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
       "out": "deficit_per_member",
-      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#4",
+      "dst": "ASE_pkg/MarketMechanisms/TOUFITMechanism#3",
       "in": "DeficitPerMember"
     },
     {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
+      "src": "UPB_pkg/Connectors/ERedesAPIConnector#3",
+      "out": "community_topology",
+      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#3",
+      "in": "CommunityTopology"
+    },
+    {
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
       "out": "consumption_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#4",
+      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#3",
       "in": "ConsumptionPerMember"
     },
     {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
       "out": "generation_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#4",
+      "dst": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#3",
       "in": "GenerationPerMember"
     },
     {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
       "out": "consumption_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#4",
+      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#3",
       "in": "ConsumptionPerMember"
     },
     {
-      "src": "UPB_pkg/FileInterface/CommunityConsGenCSVUpload#4",
+      "src": "ASE_pkg/Simulators/EnergyCommunityGeoLocationBasedSimulator#4",
       "out": "generation_per_member",
-      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#4",
+      "dst": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#3",
       "in": "GenerationPerMember"
+    },
+    {
+      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#3",
+      "out": "gamma_overtime",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#6",
+      "in": "GammaOvertime"
+    },
+    {
+      "src": "UPB_pkg/MarketMechanisms/SupplyDemandMatchingMechanism#3",
+      "out": "community_data",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#6",
+      "in": "CommunityData"
+    },
+    {
+      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#3",
+      "out": "gamma_overtime",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#5",
+      "in": "GammaOvertime"
+    },
+    {
+      "src": "UPB_pkg/MarketMechanisms/DistanceBasedMatchingMechanism#3",
+      "out": "community_data",
+      "dst": "UPB_pkg/Optimization/ADMMOptimization#5",
+      "in": "CommunityData"
+    },
+    {
+      "src": "UPB_pkg/ComparingMechanisms/SDM_DBM_TOUFIT_Comparing",
+      "out": "graph_total_cost",
+      "dst": "PlatformBuilder/UI/Graph#7",
+      "in": "Data"
     }
   ]
 }
